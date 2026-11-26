@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Clock 2027](guia/assets/banner-en.jpg)](https://inematds.github.io/relogio-2027/guia/en/)
+[![Clock 2027](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 ## What it is
 
@@ -10,11 +10,11 @@ Clock 2027 is a free kit of three Python scripts for anyone who wants to underst
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://inematds.github.io/relogio-2027/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ## Video
 
-[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://inematds.github.io/relogio-2027/videos/)
+[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://linnoff88-dev.github.io/arckhe-/videos/)
 
 ## The thesis in 5 lines
 
@@ -68,13 +68,13 @@ The monthly dashboard compares positive values in the same unit, for the same in
 
 ## Works well with
 
-- [negocios-com-ia](https://github.com/inematds/negocios-com-ia)
-- [esforco-certo](https://github.com/inematds/esforco-certo)
-- [audite-seu-claude](https://github.com/inematds/audite-seu-claude)
-- [agente-que-aprende](https://github.com/inematds/agente-que-aprende)
-- [caixa-do-agente](https://github.com/inematds/caixa-do-agente)
-- [agente-blindado](https://github.com/inematds/agente-blindado)
+- [negocios-com-ia](https://github.com/linnoff88-dev/negocios-com-ia)
+- [esforco-certo](https://github.com/linnoff88-dev/esforco-certo)
+- [audite-seu-claude](https://github.com/linnoff88-dev/audite-seu-claude)
+- [agente-que-aprende](https://github.com/linnoff88-dev/agente-que-aprende)
+- [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente)
+- [agente-blindado](https://github.com/linnoff88-dev/agente-blindado)
 
-MIT license, inematds.
+MIT license, linnoff88-dev.
 
-More at inema.club
+More at ARCKHÉ AI

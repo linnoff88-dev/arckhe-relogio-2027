@@ -204,7 +204,7 @@ def main():
     p.add_argument('--entrada', type=Path, default=Path('sessoes.json'))
     p.add_argument('--pasta', type=Path, default=Path.home() / '.local/share/minha-escada')
     p.add_argument('--motor', choices=['codex', 'ollama', 'palavras'], default='codex')
-    p.add_argument('--modelo', default=os.environ.get('INEMA_CODEX_MENOR') or 'gpt-6-luna')
+    p.add_argument('--modelo', default=os.environ.get('ARCKHÉ_CODEX_MENOR') or 'gpt-6-luna')
     p.add_argument('--esforco', default='low')
     a = p.parse_args()
     if a.motor == 'ollama' and a.modelo.startswith('gpt'):

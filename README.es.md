@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Reloj 2027](guia/assets/banner-es.jpg)](https://inematds.github.io/relogio-2027/guia/es/)
+[![Reloj 2027](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 ## Qué es
 
@@ -10,11 +10,11 @@ Reloj 2027 es un kit gratuito de tres scripts en Python para quienes quieren ent
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/relogio-2027/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ## Vídeo
 
-[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://inematds.github.io/relogio-2027/videos/)
+[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://linnoff88-dev.github.io/arckhe-/videos/)
 
 ## La tesis en 5 líneas
 
@@ -68,13 +68,13 @@ El panel mensual compara valores positivos, en la misma unidad, del mismo indica
 
 ## Combina con
 
-- [negocios-com-ia](https://github.com/inematds/negocios-com-ia)
-- [esforco-certo](https://github.com/inematds/esforco-certo)
-- [audite-seu-claude](https://github.com/inematds/audite-seu-claude)
-- [agente-que-aprende](https://github.com/inematds/agente-que-aprende)
-- [caixa-do-agente](https://github.com/inematds/caixa-do-agente)
-- [agente-blindado](https://github.com/inematds/agente-blindado)
+- [negocios-com-ia](https://github.com/linnoff88-dev/negocios-com-ia)
+- [esforco-certo](https://github.com/linnoff88-dev/esforco-certo)
+- [audite-seu-claude](https://github.com/linnoff88-dev/audite-seu-claude)
+- [agente-que-aprende](https://github.com/linnoff88-dev/agente-que-aprende)
+- [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente)
+- [agente-blindado](https://github.com/linnoff88-dev/agente-blindado)
 
-Licencia MIT, inematds.
+Licencia MIT, linnoff88-dev.
 
-Más en inema.club
+Más en ARCKHÉ AI

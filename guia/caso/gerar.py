@@ -147,7 +147,7 @@ def pagina(esc, c):
 <header class="cz-hero" id="top"><div class="wrap">
   <span class="chip">Caso real · medido em {d_br(esc['periodo']['fim'])}</span>
   <h1>A escada do Nei: <span class="amb">a IA já conduz {br(esc['parcela_ia'])}%</span> do trabalho</h1>
-  <p class="lead">Este é o resultado do kit rodado nos logs reais de um mês de trabalho do Nei Maldaner (INEMA) com o Claude Code e o Codex. Serve de exemplo de como ler a sua própria escada e de para onde ela aponta.</p>
+  <p class="lead">Este é o resultado do kit rodado nos logs reais de um mês de trabalho do Nei Maldaner (ARCKHÉ) com o Claude Code e o Codex. Serve de exemplo de como ler a sua própria escada e de para onde ela aponta.</p>
   <div class="kpis">
     <div class="kpi"><b>{br(esc['parcela_ia'])}%</b><span>das horas a IA conduz (AL4+AL5)</span></div>
     <div class="kpi"><b>{br(d['AL5'])}%</b><span>já roda sozinho (AL5)</span></div>
@@ -267,7 +267,7 @@ def montar(esc):
     guia = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
     head = guia[:guia.index('</head>')]
     head = re.sub(r'<title>.*?</title>', '<title>Caso real: a escada do Nei — Relógio 2027</title>', head, 1)
-    head = re.sub(r'(<meta name="description" content=")[^"]*"', r'\1Um mês de logs reais do Nei Maldaner (INEMA): quanto do trabalho a IA já conduz, por tarefa, e a projeçêo até o AL5."', head, 1)
+    head = re.sub(r'(<meta name="description" content=")[^"]*"', r'\1Um mês de logs reais do Nei Maldaner (ARCKHÉ): quanto do trabalho a IA já conduz, por tarefa, e a projeçêo até o AL5."', head, 1)
     head = head.replace('</style>', CSS + '</style>', 1)
     nav = guia[guia.index('<nav>'):guia.index('</nav>') + 6]
     nav = re.sub(r'<div class="links">.*?<span class="lang">',
