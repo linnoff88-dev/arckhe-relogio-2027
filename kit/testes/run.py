@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes locais de resultados, erros e execução dos comandos."""
+"""Testes locais de resultados, erros e execuçêo dos comandos."""
 import math
 import os
 from pathlib import Path
@@ -58,7 +58,7 @@ class KitTestes(unittest.TestCase):
     def test_05_projecao_comando(self):
         r = self.rodar('projecao.py')
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('É extrapolação, não profecia', r.stdout)
+        self.assertIn('É extrapolaçêo, nêo profecia', r.stdout)
         self.assertIn('95% | 2027-11-01', r.stdout)
 
     def test_06_cenarios_ordenados(self):
@@ -81,13 +81,13 @@ class KitTestes(unittest.TestCase):
         r = self.rodar('minha-escada.py', '--saida', saida, '--data', '2026-11-11')
         self.assertEqual(r.returncode, 0, r.stderr)
         texto = saida.read_text(encoding='utf-8')
-        self.assertIn('28.6%', texto)  # 8 de 28 horas, não contagem de tarefas
-        secao = texto.split('## Subir um nível neste mês')[1].split('## Manter revisão humana')[0]
+        self.assertIn('28.6%', texto)  # 8 de 28 horas, nêo contagem de tarefas
+        secao = texto.split('## Subir um nível neste mês')[1].split('## Manter revisêo humana')[0]
         self.assertEqual(secao.count('\n- '), 3)
         self.assertLess(secao.index('Rascunhar textos'), secao.index('Organizar notas'))
         self.assertNotIn('Conferir pagamentos', secao)
         self.assertNotIn('Arquivar cópias', secao)
-        self.assertIn('Revisar contratos', texto.split('## Manter revisão humana')[1])
+        self.assertIn('Revisar contratos', texto.split('## Manter revisêo humana')[1])
 
     def test_10_nivel_invalido(self):
         p = self.csv('tarefa,horas_semana,nivel,critico\nTeste,2,AL6,n\n')
@@ -112,7 +112,7 @@ class KitTestes(unittest.TestCase):
             p = self.csv(f'tarefa,horas_semana,nivel,critico\nTeste,2,{nivel},s\n')
             r = self.rodar('minha-escada.py', '--csv', p, '--saida', self.pasta / 'r.md')
             self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertIn('não estima uma trajetória finita', r.stdout)
+            self.assertIn('nêo estima uma trajetória finita', r.stdout)
             if nivel == 'AL5':
                 self.assertIn('volte a AL4', r.stdout)
 
@@ -164,7 +164,7 @@ class KitTestes(unittest.TestCase):
         self.erro(self.rodar('minha-escada.py', '--csv', self.pasta / 'nao-existe.csv'), '')
 
     def logs_falsos(self):
-        """Uma conversa do Claude Code (2 pedidos, 40 ações), uma sessão automática e um codex_exec."""
+        """Uma conversa do Claude Code (2 pedidos, 40 ações), uma sessêo automática e um codex_exec."""
         import json as J
         from datetime import datetime, timedelta, timezone
         t0 = datetime.now(timezone.utc) - timedelta(hours=3)

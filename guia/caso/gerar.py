@@ -76,7 +76,7 @@ def svg_barra_total(dist):
         if dist[n] >= 8:
             out.append(f'<text x="{x + w / 2:.1f}" y="39" text-anchor="middle" class="sv-in">{n} {br(dist[n])}%</text>')
         x += w
-    return (f'<svg viewBox="0 0 920 66" class="sv" role="img" aria-label="Divisão das horas por nível: '
+    return (f'<svg viewBox="0 0 920 66" class="sv" role="img" aria-label="Divisêo das horas por nível: '
             + ', '.join(f'{n} {br(dist[n])}%' for n in NIV) + '">' + ''.join(out) + '</svg>')
 
 
@@ -116,7 +116,7 @@ def svg_projecao(c):
             if m in (0, 1, 3, 6, 12):
                 out.append(f'<circle cx="{px(m):.1f}" cy="{py(p):.1f}" r="4.5" fill="{cor}"><title>{nome}: {br(p)}%</title></circle>'
                            f'<text x="{px(m):.1f}" y="{py(p) - 10:.1f}" text-anchor="middle" class="sv-v">{br(p, 0)}%</text>')
-    return (f'<svg viewBox="0 0 {W} {H}" class="sv" role="img" aria-label="Projeção de 12 meses: parte conduzida pela IA (AL4+AL5) e parte que roda sozinha (AL5)">'
+    return (f'<svg viewBox="0 0 {W} {H}" class="sv" role="img" aria-label="Projeçêo de 12 meses: parte conduzida pela IA (AL4+AL5) e parte que roda sozinha (AL5)">'
             + ''.join(out) + '</svg>')
 
 
@@ -129,7 +129,7 @@ def svg_comparacao(esc, dist):
         out.append(f'<text x="0" y="{y + 17}" class="sv-lb">{e(nome)}</text>'
                    f'<rect x="330" y="{y}" width="{max(v * 5.4, 3):.1f}" height="24" fill="{cor}"/>'
                    f'<text x="{338 + v * 5.4:.1f}" y="{y + 17}" class="sv-v">{br(v)}%</text>')
-    return f'<svg viewBox="0 0 920 166" class="sv" role="img" aria-label="Comparação com a Anthropic">{"".join(out)}</svg>'
+    return f'<svg viewBox="0 0 920 166" class="sv" role="img" aria-label="Comparaçêo com a Anthropic">{"".join(out)}</svg>'
 
 
 # ---------------- página ----------------
@@ -152,17 +152,17 @@ def pagina(esc, c):
     <div class="kpi"><b>{br(esc['parcela_ia'])}%</b><span>das horas a IA conduz (AL4+AL5)</span></div>
     <div class="kpi"><b>{br(d['AL5'])}%</b><span>já roda sozinho (AL5)</span></div>
     <div class="kpi"><b>26%</b><span>Anthropic, ago/2026 (AL4)</span></div>
-    <div class="kpi"><b>{q(c['q45_95'])}</b><span>projeção: 95% conduzido pela IA</span></div>
+    <div class="kpi"><b>{q(c['q45_95'])}</b><span>projeçêo: 95% conduzido pela IA</span></div>
   </div>
 </div></header>
 
 <section id="medida"><div class="wrap">
   <span class="chip">Como foi medido</span>
   <h2>Um mês de logs, <span class="amb">lido na própria máquina</span></h2>
-  <p class="sub">De {d_br(esc['periodo']['inicio'])} a {d_br(esc['periodo']['fim'])}. O kit leu {mil(f['claude_sessoes'])} sessões do Claude Code e {mil(f['codex_sessoes'])} do Codex: {mil(f['conversas'])} conversas com o Nei e {mil(f['automaticas'])} sessões que rodaram sozinhas (scripts, timers, bots). A IA fez {mil(f['acoes'])} ações (comandos, edições, leituras). Um modelo barato ({e(esc['motor'])}) só agrupou os pedidos em tarefas; o nível de cada sessão vem do comportamento registrado, não de opinião.</p>
+  <p class="sub">De {d_br(esc['periodo']['inicio'])} a {d_br(esc['periodo']['fim'])}. O kit leu {mil(f['claude_sessoes'])} sessões do Claude Code e {mil(f['codex_sessoes'])} do Codex: {mil(f['conversas'])} conversas com o Nei e {mil(f['automaticas'])} sessões que rodaram sozinhas (scripts, timers, bots). A IA fez {mil(f['acoes'])} ações (comandos, edições, leituras). Um modelo barato ({e(esc['motor'])}) só agrupou os pedidos em tarefas; o nível de cada sessêo vem do comportamento registrado, nêo de opiniêo.</p>
   <div class="regra">
     <div><b>Rodou sozinha</b><span>um pedido, sem conversa → AL5</span></div>
-    <div><b>Conversa com muita ação</b><span>15+ ações da IA por mensagem → AL4</span></div>
+    <div><b>Conversa com muita açêo</b><span>15+ ações da IA por mensagem → AL4</span></div>
     <div><b>Conversa média</b><span>5 a 15 ações por mensagem → AL3</span></div>
     <div><b>Conversa curta</b><span>menos de 5 → AL2</span></div>
   </div>
@@ -170,26 +170,26 @@ def pagina(esc, c):
 
 <section id="escada"><div class="wrap">
   <span class="chip">A escada</span>
-  <h2>Onde estão as horas, <span class="amb">nível por nível</span></h2>
+  <h2>Onde estêo as horas, <span class="amb">nível por nível</span></h2>
   <p class="sub">A barra é o total de horas de trabalho com IA no mês, dividido pelos quatro níveis. Metade já está na parte de cima da escada.</p>
   <div class="chart">{svg_barra_total(d)}<div class="leg">{leg}</div></div>
   <h3 class="h3o" style="margin-top:34px">Por tarefa</h3>
-  <p class="sub">Cada barra é uma tarefa: o comprimento são as horas por semana e as cores mostram em que nível elas foram feitas. ⚠ = tarefa crítica (vai a público ou mexe em sistema), que o kit segura no AL4.</p>
+  <p class="sub">Cada barra é uma tarefa: o comprimento sêo as horas por semana e as cores mostram em que nível elas foram feitas. ⚠ = tarefa crítica (vai a público ou mexe em sistema), que o kit segura no AL4.</p>
   <div class="chart rolar">{svg_tarefas(T)}<div class="leg">{leg}</div></div>
   <div class="tw"><table class="n cz-t"><tr><th>Tarefa</th><th>h/sem*</th><th>Nível</th><th>IA conduz</th><th>Roda sozinho</th><th>Para onde vai</th></tr>{linhas_tab}</table></div>
-  <p class="nota">* Horas de trabalho COM a IA: somam sessões em paralelo e o tempo da máquina (por isso o total, {br(c['horas_total'])} h/semana, passa de uma semana real). Servem para comparar tarefas, não para contar o tempo da pessoa. O que é feito sem IA (gravar, reuniões, ligações) não aparece nos logs.</p>
+  <p class="nota">* Horas de trabalho COM a IA: somam sessões em paralelo e o tempo da máquina (por isso o total, {br(c['horas_total'])} h/semana, passa de uma semana real). Servem para comparar tarefas, nêo para contar o tempo da pessoa. O que é feito sem IA (gravar, reuniões, ligações) nêo aparece nos logs.</p>
 </div></section>
 
 <section id="comparacao"><div class="wrap">
-  <span class="chip">Comparação</span>
+  <span class="chip">Comparaçêo</span>
   <h2>Mais adiantado que <span class="amb">o laboratório de ponta</span></h2>
   <p class="sub">No relatório de novembro de 2026, a IA liderava 26% da pesquisa da Anthropic e nenhuma tarefa estava totalmente automática. No caso do Nei, a IA conduz o dobro disso e quase um quinto já roda sozinho, principalmente traduções e as rotinas de vídeo.</p>
   <div class="chart">{svg_comparacao(esc, d)}</div>
-  <p class="nota">Comparação ilustrativa: a rotina de um criador de conteúdo não é a mesma coisa que pesquisa de modelos de IA. O ponto é o ritmo, não a régua exata.</p>
+  <p class="nota">Comparaçêo ilustrativa: a rotina de um criador de conteúdo nêo é a mesma coisa que pesquisa de modelos de IA. O ponto é o ritmo, nêo a régua exata.</p>
 </div></section>
 
 <section id="projecao"><div class="wrap">
-  <span class="chip">Projeção</span>
+  <span class="chip">Projeçêo</span>
   <h2>Quando chega <span class="amb">no AL5</span></h2>
   <p class="sub">A curva usa a mesma velocidade que os autores do AI 2027 projetam para a pesquisa automática (de 50% em jun/2027 para 95% em nov/2027), aplicada ao ponto de partida do Nei. Linha âmbar: parte conduzida pela IA (AL4+AL5). Linha laranja: parte que roda sozinha (AL5).</p>
   <div class="chart rolar">{svg_projecao(c)}<div class="leg"><span><i style="background:var(--l4)"></i>IA conduz (AL4+AL5)</span><span><i style="background:var(--l5)"></i>roda sozinho (AL5)</span><span><i class="tracejado"></i>marcas de 50% e 95%</span></div></div>
@@ -201,27 +201,27 @@ def pagina(esc, c):
       <div><b>{q(c['q5_95'])}</b><span>quase tudo rodando sozinho (95% em AL5)</span></div>
     </div>
   </div>
-  <p class="nota">É extrapolação, não profecia. Ela supõe que a rotina do Nei acelera no mesmo ritmo do laboratório, e ignora o teto das tarefas críticas: na prática, publicar e mexer em servidores continuam com revisão humana, então o AL5 total não chega a 100%.</p>
+  <p class="nota">É extrapolaçêo, nêo profecia. Ela supõe que a rotina do Nei acelera no mesmo ritmo do laboratório, e ignora o teto das tarefas críticas: na prática, publicar e mexer em servidores continuam com revisêo humana, entêo o AL5 total nêo chega a 100%.</p>
 </div></section>
 
 <section id="papel"><div class="wrap">
   <span class="chip">O que isso quer dizer</span>
   <h2>Se a IA faz quase tudo, <span class="amb">o que sobra para a pessoa?</span></h2>
-  <p class="sub">Os números mostram que o Nei já não executa a maior parte do trabalho: ele dirige. Em um mês foram {mil(f['automaticas'])} sessões automáticas e só {mil(f['conversas'])} conversas. O trabalho diário vira cinco coisas que a IA não faz por ele.</p>
+  <p class="sub">Os números mostram que o Nei já nêo executa a maior parte do trabalho: ele dirige. Em um mês foram {mil(f['automaticas'])} sessões automáticas e só {mil(f['conversas'])} conversas. O trabalho diário vira cinco coisas que a IA nêo faz por ele.</p>
   <div class="papeis">
     <div><b>1. Escolher</b><span>o que vale fazer, para quem e o que fica de fora.</span></div>
     <div><b>2. Conferir e assinar</b><span>abrir de verdade uma entrega por dia; publicar fica no AL4.</span></div>
-    <div><b>3. Ensinar o sistema</b><span>cada correção vira regra, e o erro não volta.</span></div>
+    <div><b>3. Ensinar o sistema</b><span>cada correçêo vira regra, e o erro nêo volta.</span></div>
     <div><b>4. Estar com gente</b><span>comunidade, alunos, lives: a confiança é com a pessoa real.</span></div>
     <div><b>5. Experimentar</b><span>testar o novo antes dos outros; a IA acelera o que já existe.</span></div>
   </div>
-  <div class="aj-em" style="margin-top:22px"><b>Missão do dia (gerada pelo kit no dia da medição):</b> {e(esc['missao_do_dia']['titulo'])}. {e(esc['missao_do_dia']['texto'])}</div>
+  <div class="aj-em" style="margin-top:22px"><b>Missêo do dia (gerada pelo kit no dia da mediçêo):</b> {e(esc['missao_do_dia']['titulo'])}. {e(esc['missao_do_dia']['texto'])}</div>
 </div></section>
 
 <section id="faca"><div class="wrap">
   <span class="chip">Faça o seu</span>
   <h2>Meça a sua escada <span class="amb">pelos seus logs</span></h2>
-  <p class="sub">Se você usa Claude Code ou Codex, dois comandos geram o mesmo relatório para você. O primeiro (<code>de-logs.py</code>) lê os registros só no seu computador, sem internet. O segundo (<code>escada-logs.py</code>) dá nome às tarefas de um de três jeitos: <code>--motor codex</code>, o padrão, manda à OpenAI, pela sua assinatura do Codex, o começo dos seus pedidos e a tabela de tarefas e horas para escrever o resumo (o kit tira chaves conhecidas, e-mails e números longos; o resto do texto vai); <code>--motor ollama</code> usa um modelo no seu computador; <code>--motor palavras</code> usa palavras-chave e não manda nada. <b>Dados confidenciais (trabalho de cliente, sigilo): use <code>--motor palavras</code> ou <code>ollama</code>, e rode os comandos você mesmo no terminal</b>, porque se pedir à sua IA para rodar e resumir, o relatório passa pelo provedor dela. O Claude Code apaga registros com mais de 30 dias (aumente o <code>cleanupPeriodDays</code> para medir mais); se faltar período, o <code>de-logs.py</code> avisa.</p>
+  <p class="sub">Se você usa Claude Code ou Codex, dois comandos geram o mesmo relatório para você. O primeiro (<code>de-logs.py</code>) lê os registros só no seu computador, sem internet. O segundo (<code>escada-logs.py</code>) dá nome às tarefas de um de três jeitos: <code>--motor codex</code>, o padrêo, manda à OpenAI, pela sua assinatura do Codex, o começo dos seus pedidos e a tabela de tarefas e horas para escrever o resumo (o kit tira chaves conhecidas, e-mails e números longos; o resto do texto vai); <code>--motor ollama</code> usa um modelo no seu computador; <code>--motor palavras</code> usa palavras-chave e nêo manda nada. <b>Dados confidenciais (trabalho de cliente, sigilo): use <code>--motor palavras</code> ou <code>ollama</code>, e rode os comandos você mesmo no terminal</b>, porque se pedir à sua IA para rodar e resumir, o relatório passa pelo provedor dela. O Claude Code apaga registros com mais de 30 dias (aumente o <code>cleanupPeriodDays</code> para medir mais); se faltar período, o <code>de-logs.py</code> avisa.</p>
 <pre><span class="k">python3 kit/scripts/de-logs.py --dias 30</span>            <span class="c"># lê os logs → sessoes.json</span>
 <span class="k">python3 kit/scripts/escada-logs.py --motor codex</span>   <span class="c"># ou --motor ollama / palavras</span></pre>
   <p class="mut" style="margin-top:12px"><a href="../#tecnico">Parte técnica do kit ↗</a> · <a href="../">Voltar ao guia Relógio 2027</a></p>
@@ -267,11 +267,11 @@ def montar(esc):
     guia = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
     head = guia[:guia.index('</head>')]
     head = re.sub(r'<title>.*?</title>', '<title>Caso real: a escada do Nei — Relógio 2027</title>', head, 1)
-    head = re.sub(r'(<meta name="description" content=")[^"]*"', r'\1Um mês de logs reais do Nei Maldaner (INEMA): quanto do trabalho a IA já conduz, por tarefa, e a projeção até o AL5."', head, 1)
+    head = re.sub(r'(<meta name="description" content=")[^"]*"', r'\1Um mês de logs reais do Nei Maldaner (INEMA): quanto do trabalho a IA já conduz, por tarefa, e a projeçêo até o AL5."', head, 1)
     head = head.replace('</style>', CSS + '</style>', 1)
     nav = guia[guia.index('<nav>'):guia.index('</nav>') + 6]
     nav = re.sub(r'<div class="links">.*?<span class="lang">',
-                 '<div class="links">\n    <a class="sec" href="#escada">A escada</a>\n    <a class="sec" href="#projecao">Projeção</a>\n'
+                 '<div class="links">\n    <a class="sec" href="#escada">A escada</a>\n    <a class="sec" href="#projecao">Projeçêo</a>\n'
                  '    <a class="sec" href="#papel">O papel</a>\n    <a class="sec" href="../">Guia</a>\n    <span class="lang">', nav, 1, flags=re.S)
     nav = nav.replace('href="#top"', 'href="../"')
     rodape = guia[guia.index('<footer>'):]
