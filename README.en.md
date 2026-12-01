@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Clock 2027](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Clock 2027](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/)
 
 ## What it is
 
@@ -10,11 +10,11 @@ Clock 2027 is a free kit of three Python scripts for anyone who wants to underst
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/**
 
 ## Video
 
-[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://linnoff88-dev.github.io/arckhe-/videos/)
+[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://linnoff88-dev.github.io/arckhe-relogio-2027/arckhe-/videos/)
 
 ## The thesis in 5 lines
 

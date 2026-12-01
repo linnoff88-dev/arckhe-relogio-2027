@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Reloj 2027](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Reloj 2027](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/)
 
 ## Qué es
 
@@ -10,11 +10,11 @@ Reloj 2027 es un kit gratuito de tres scripts en Python para quienes quieren ent
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/**
 
 ## Vídeo
 
-[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://linnoff88-dev.github.io/arckhe-/videos/)
+[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://linnoff88-dev.github.io/arckhe-relogio-2027/arckhe-/videos/)
 
 ## La tesis en 5 líneas
 

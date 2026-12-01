@@ -5,25 +5,26 @@
      hrefs do seletor ../ e ../es/ (ou ../en/), e imagens assets/ -> ../assets/. -->
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relógio 2027 — Prepare-se: a IA vai superar humanos</title>
 <meta name="description" content="Kit gratuito que refaz as projeções da atualizaçêo do AI 2027 e mede quanto do seu trabalho a IA já lidera (escada AL1–AL5), com painel de sinais mensal. Python, sem internet.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -54,7 +55,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   nav .links a.sec{white-space:nowrap}
   @media(max-width:1300px){nav .links{gap:14px;font-size:.86rem}}
@@ -92,7 +93,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -261,7 +262,7 @@
     <a class="sec" href="#tecnico">Kit (técnico)</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/relogio-2027" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -274,17 +275,17 @@
       <p class="lead">Os autores do cenário AI 2027 dizem que a realidade está 5 meses na frente e que a IA pesquisadora melhor que qualquer humano deve chegar em 2027. Este kit refaz as contas deles na sua máquina e mede quanto do seu trabalho a IA já lidera.</p>
       <div class="cta">
         <a class="btn" href="#video">Entender em 5 minutos</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/relogio-2027" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Relógio 2027 — Prepare-se: a IA vai superar humanos. Relógio cujo mostrador vira um gráfico: a curva da IA cruza o nível humano em 2027"></figure>
+    <figure><img src="../capa/capa.png" alt="Relógio 2027 — Prepare-se: a IA vai superar humanos. Relógio cujo mostrador vira um gráfico: a curva da IA cruza o nível humano em 2027"></figure>
   </div>
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">Em resumo</span>
   <p>Em abril de 2025, um grupo de pesquisadores publicou o AI 2027, uma previsêo de como a IA poderia passar os humanos até 2027. Em novembro de 2026, eles conferiram com a realidade: estamos uns <strong>5 meses adiantados</strong>, e todos agora esperam a IA pesquisadora melhor que qualquer humano para <strong>2027</strong>. Este guia explica os dois relatórios em português simples, mostra os gráficos e termina com um <strong>plano de açêo</strong>. No final, separado, há um kit gratuito para quem quiser refazer as contas no computador.</p>
-  <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Relógio 2027 — Prepare-se: a IA vai superar humanos. Os 2 relatórios, gráficos explicados, antes × agora, a janela encolheu, plano de açêo e kit grátis" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Relógio 2027 — Prepare-se: a IA vai superar humanos. Os 2 relatórios, gráficos explicados, antes × agora, a janela encolheu, plano de açêo e kit grátis" loading="lazy" style="width:100%;display:block"></figure>
 </div></section>
 
 <section id="video"><div class="wrap">
@@ -292,7 +293,7 @@
   <h2>A atualizaçêo explicada em vídeo</h2>
   <p class="sub">O que os autores do AI 2027 mediram, as novas datas e como medir a sua escada com este kit, em cinco minutos.</p>
   <div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://www.youtube-nocookie.com/embed/PoPJ2SLFjsM" title="Vídeo: Os criadores do AI 2027: a IA já está 5 meses adiantada" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-  <p class="mut" style="margin-top:12px"><a href="https://www.youtube.com/watch?v=PoPJ2SLFjsM" target="_blank" rel="noopener">▶ Assistir no YouTube</a> · <a href="https://linnoff88-dev.github.io/arckhe-/videos/">Player com legendas e capítulos</a></p>
+  <p class="mut" style="margin-top:12px"><a href="https://www.youtube.com/watch?v=PoPJ2SLFjsM" target="_blank" rel="noopener">▶ Assistir no YouTube</a> · <a href="https://linnoff88-dev.github.io/arckhe-relogio-2027/arckhe-/videos/">Player com legendas e capítulos</a></p>
 </div></section>
 
 <section id="relatorios"><div class="wrap">
@@ -605,7 +606,7 @@
   <div class="grid g3">
     <div class="card"><h3>🐍 Python 3</h3><p>Confira a versêo. Se aparecer “nêo reconhecido”, instale pelo <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>.</p><pre><span class="c"># deve mostrar 3.x</span>
 <span class="k">python3 --version</span></pre></div>
-    <div class="card"><h3>📥 O kit</h3><p>Com git, clone o repositório. Sem git, <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027/archive/refs/heads/main.zip">baixe o ZIP</a>, descompacte e abra o terminal na pasta <code>relogio-2027-main</code>.</p><pre><span class="k">git clone https://github.com/linnoff88-dev/relogio-2027</span>
+    <div class="card"><h3>📥 O kit</h3><p>Com git, clone o repositório. Sem git, <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027/archive/refs/heads/main.zip">baixe o ZIP</a>, descompacte e abra o terminal na pasta <code>relogio-2027-main</code>.</p><pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-relogio-2027</span>
 <span class="k">cd relogio-2027</span></pre></div>
     <div class="card"><h3>📝 Uma planilha</h3><p>Para editar os CSVs: qualquer editor de texto, Excel ou LibreOffice. Pode salvar como “CSV” normal do Excel: o kit aceita vírgula ou ponto e vírgula, e número com vírgula (2,5).</p></div>
   </div>
@@ -694,7 +695,7 @@
   <div class="wrap">
     <div class="pill">Python 3</div><div class="pill">sem dependências</div><div class="pill">offline com --motor palavras ou ollama</div>
     <p style="margin-top:18px">Relógio 2027 — Prepare-se: a IA vai superar humanos · extrapolaçêo, nêo profecia ·
-      <a href="https://github.com/linnoff88-dev/relogio-2027">linnoff88-dev/relogio-2027</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027">linnoff88-dev/relogio-2027</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

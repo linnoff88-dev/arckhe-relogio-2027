@@ -236,8 +236,8 @@ def d_br(iso):
 
 CSS = '''
   /* página do caso real */
-  :root{--l2:#64748b;--l3:#38bdf8;--l4:#E2A23B;--l5:#f97316;--old:#4D8FE0}
-  body.light{--l2:#94a3b8;--l3:#0284c7;--l4:#b9791d;--l5:#ea580c;--old:#2F6FC4}
+  :root{--l2:#64748b;--l3:#697B93;--l4:#6C67BD;--l5:#f97316;--old:#4D8FE0}
+  body.light{--l2:#94a3b8;--l3:#0284c7;--l4:#6C67BD;--l5:#ea580c;--old:#2F6FC4}
   .cz-hero{padding:70px 0 46px;border-bottom:1px solid var(--line)} .cz-hero .lead{color:var(--mut);font-size:1.12rem;max-width:62ch} .cz-hero h1{font-family:Sora;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;margin:.3em 0}
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
