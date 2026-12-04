@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leia os logs locais do Claude Code e do Codex e resuma cada sessêo (sem IA, nada sai da máquina)."""
+"""Leia os logs locais do Claude Code e do Codex e resuma cada sessão (sem IA, nada sai da máquina)."""
 import argparse
 import glob
 import json
@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from multiprocessing import Pool
 from pathlib import Path
 
-PAUSA = 10 * 60  # intervalo maior que 10 min nêo conta como tempo ativo
+PAUSA = 10 * 60  # intervalo maior que 10 min não conta como tempo ativo
 SEGREDO = re.compile(r'(sk-[A-Za-z0-9_\-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|xox[abp]-[A-Za-z0-9\-]{10,}|AIza[0-9A-Za-z_\-]{20,}'
                      r'|[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[a-z]{2,}|\b\d{9,}\b)')
 
@@ -35,7 +35,7 @@ def ativo(tempos):
 
 
 def ler_claude(caminho):
-    """Uma sessêo do Claude Code (~/.claude/projects/*/*.jsonl)."""
+    """Uma sessão do Claude Code (~/.claude/projects/*/*.jsonl)."""
     humanos = acoes = 0
     tempos, primeiro, pasta, origem = [], '', '', ''
     try:
@@ -74,7 +74,7 @@ def ler_claude(caminho):
 
 
 def ler_codex(caminho):
-    """Uma sessêo do Codex (~/.codex/sessions/AAAA/MM/DD/*.jsonl)."""
+    """Uma sessão do Codex (~/.codex/sessions/AAAA/MM/DD/*.jsonl)."""
     humanos = acoes = 0
     tempos, primeiro, pasta, origem = [], '', '', ''
     try:
@@ -137,8 +137,8 @@ def main():
             dias = int((time.time() - min(ts)) // 86400) + 1
             desde = datetime.fromtimestamp(min(ts)).date().isoformat()
             print(f'AVISO: você pediu {a.dias} dias, mas os registros do {nome} só cobrem {dias} dias (desde {desde}). '
-                  'O Claude Code apaga registros com mais de 30 dias, a nêo ser que você aumente o cleanupPeriodDays; '
-                  'o que já foi apagado nêo volta.', file=sys.stderr)
+                  'O Claude Code apaga registros com mais de 30 dias, a não ser que você aumente o cleanupPeriodDays; '
+                  'o que já foi apagado não volta.', file=sys.stderr)
 
 
 if __name__ == '__main__':

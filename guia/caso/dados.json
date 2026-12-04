@@ -160,15 +160,15 @@
    "proximo": "AL4"
   }
  ],
- "leitura": "A IA conduz 52,2% das horas registradas nos últimos 30 dias; nêo há uma mediçêo anterior comparável, e a referência da Anthropic era 26% em agosto de 2026. Vídeos e séries concentram mais horas e já operam em AL4, com revisêo humana; nas tarefas críticas de sistemas, métricas, planejamento e publicaçêo, a IA ainda colabora em AL3.",
+ "leitura": "A IA conduz 52,2% das horas registradas nos últimos 30 dias; não há uma medição anterior comparável, e a referência da Anthropic era 26% em agosto de 2026. Vídeos e séries concentram mais horas e já operam em AL4, com revisão humana; nas tarefas críticas de sistemas, métricas, planejamento e publicação, a IA ainda colabora em AL3.",
  "acoes": [
-  "Mantenha a revisêo humana em vídeos, cursos e projetos, que já estêo em AL4.",
-  "Escolha uma tarefa crítica em AL3 e registre um caso em que a revisêo humana detectou algo importante.",
+  "Mantenha a revisão humana em vídeos, cursos e projetos, que já estão em AL4.",
+  "Escolha uma tarefa crítica em AL3 e registre um caso em que a revisão humana detectou algo importante.",
   "Confira uma amostra de traduções em AL5 antes de publicar."
  ],
  "missao_do_dia": {
-  "titulo": "Confira uma traduçêo antes de publicar",
-  "texto": "Hoje, escolha uma traduçêo recente e compare um trecho com o original. Marque qualquer mudança de sentido e, se encontrar uma, corrija o conteúdo ou ajuste a orientaçêo para a IA. Deu certo quando você registrou se o trecho preservou o sentido."
+  "titulo": "Confira uma tradução antes de publicar",
+  "texto": "Hoje, escolha uma tradução recente e compare um trecho com o original. Marque qualquer mudança de sentido e, se encontrar uma, corrija o conteúdo ou ajuste a orientação para a IA. Deu certo quando você registrou se o trecho preservou o sentido."
  },
  "motor": "codex gpt-6-luna (low)"
 }

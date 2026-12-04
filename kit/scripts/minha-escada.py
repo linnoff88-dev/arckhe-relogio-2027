@@ -25,12 +25,12 @@ def main():
     linhas = ['# Minha escada', '', f'Data: {inicio}. Cenário: {args.cenario}.',
               f'Total: {total:g} horas/semana. IA lidera (AL4+AL5): {parcela:.1f}%.',
               f'Anthropic em ago/2026: 26% em AL4. Diferença: {parcela - 26:+.1f} pontos percentuais.',
-              'Comparaçêo ilustrativa: sua rotina nêo é a mesma amostra de P&D de modelos.', '',
-              '## Projeçêo da parcela de horas em AL4+AL5', '', 'É extrapolaçêo, nêo profecia.',
-              'Usa a inclinaçêo logística dos marcos AL5 do relatório, ancorada na sua parcela atual.',
-              'Transferir essa velocidade para sua rotina é uma hipótese, nêo uma previsêo de AL5.', '']
+              'Comparação ilustrativa: sua rotina não é a mesma amostra de P&D de modelos.', '',
+              '## Projeção da parcela de horas em AL4+AL5', '', 'É extrapolação, não profecia.',
+              'Usa a inclinação logística dos marcos AL5 do relatório, ancorada na sua parcela atual.',
+              'Transferir essa velocidade para sua rotina é uma hipótese, não uma previsão de AL5.', '']
     if parcela in (0, 100):
-        linhas += ['Com 0% ou 100%, a logística nêo estima uma trajetória finita. Nêo inventamos um ponto inicial.']
+        linhas += ['Com 0% ou 100%, a logística não estima uma trajetória finita. Não inventamos um ponto inicial.']
     else:
         linhas += ['Meses à frente | Parcela ilustrativa', '--- | ---']
         for meses in (0, 1, 3, 6, 12):
@@ -42,8 +42,8 @@ def main():
     elegiveis = sorted((t for t in tarefas if t['critico'] == 'n' and t['nivel'] != 'AL5'), key=lambda t: -t['horas'])[:3]
     linhas += ['', '## Subir um nível neste mês', '']
     linhas += [f"- {t['tarefa']}: {t['horas']:g} h/semana; {t['nivel']} → AL{int(t['nivel'][-1])+1}. Teste em amostra e confira a qualidade antes de ampliar." for t in elegiveis] or ['Nenhuma tarefa elegível.']
-    linhas += ['', '## Manter revisêo humana', '', 'Em tarefas críticas, AL4 é o teto sugerido: humano confere e aprova antes de usar.', '']
-    linhas += [f"- {t['tarefa']} ({t['nivel']}): " + ('retire a automaçêo sem revisêo; volte a AL4 com checagem.' if t['nivel'] == 'AL5' else ('já está no teto sugerido (AL4): mantenha a conferência de dados, exceções e resultado.' if t['nivel'] == 'AL4' else 'pode subir até AL4, sempre com conferência humana de dados, exceções e resultado.')) for t in tarefas if t['critico'] == 's'] or ['Nenhuma tarefa marcada como crítica.']
+    linhas += ['', '## Manter revisão humana', '', 'Em tarefas críticas, AL4 é o teto sugerido: humano confere e aprova antes de usar.', '']
+    linhas += [f"- {t['tarefa']} ({t['nivel']}): " + ('retire a automação sem revisão; volte a AL4 com checagem.' if t['nivel'] == 'AL5' else ('já está no teto sugerido (AL4): mantenha a conferência de dados, exceções e resultado.' if t['nivel'] == 'AL4' else 'pode subir até AL4, sempre com conferência humana de dados, exceções e resultado.')) for t in tarefas if t['critico'] == 's'] or ['Nenhuma tarefa marcada como crítica.']
     args.saida.write_text('\n'.join(linhas) + '\n', encoding='utf-8')
     print('\n'.join(linhas))
     print(f'\nArquivo gerado: {args.saida}')

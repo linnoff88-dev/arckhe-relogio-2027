@@ -1,4 +1,4 @@
-"""Contas locais. Apenas biblioteca padrêo."""
+"""Contas locais. Apenas biblioteca padrão."""
 import argparse
 import csv
 import io
@@ -9,11 +9,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 MES_DIAS = 365.2425 / 12
 # Fonte: números do relatório AI Futures Project de 10/11/2026,
-# fornecidos no pedido. Nêo houve consulta à rede nem verificaçêo independente.
+# fornecidos no pedido. Não houve consulta à rede nem verificação independente.
 DOBRA_MESES = 3.4
 GANHO_HOJE = 12.0
 GANHO_INICIO_2025 = 1.2
-# O relatório informa set/2026, sem dia. Convençêo explícita: fim do mês.
+# O relatório informa set/2026, sem dia. Convenção explícita: fim do mês.
 DATA_GANHO = date(2026, 9, 30)
 AL4_OBSERVADO = [('2026-03', 1), ('2026-05', 12), ('2026-06', 14),
                  ('2026-07', 22), ('2026-08', 26)]
@@ -61,7 +61,7 @@ def deslocar(inicio, meses):
     try:
         return inicio + timedelta(days=meses * MES_DIAS)
     except (OverflowError, ValueError):
-        raise ValueError('projeçêo fora do calendário; ajuste os parâmetros')
+        raise ValueError('projeção fora do calendário; ajuste os parâmetros')
 
 
 def cruzamento_ganho(alvo, ganho=GANHO_HOJE, dobra=DOBRA_MESES,

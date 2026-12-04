@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Transforme o resumo dos logs (de-logs.py) na sua escada AL1–AL5, num relatório executivo e na missêo do dia.
+"""Transforme o resumo dos logs (de-logs.py) na sua escada AL1–AL5, num relatório executivo e na missão do dia.
 
 A parte conduzida pela IA = minutos feitos em AL4/AL5 sobre o total de minutos.
-O nível vem do comportamento registrado no log (nêo de opiniêo):
-  sessêo que rodou sozinha (1 pedido, sem conversa) → AL5
+O nível vem do comportamento registrado no log (não de opinião):
+  sessão que rodou sozinha (1 pedido, sem conversa) → AL5
   conversa: ações da IA por mensagem sua ≥ 15 → AL4 · ≥ 5 → AL3 · menos → AL2
 O nome da tarefa vem de um modelo barato (--motor codex|ollama) ou de palavras-chave (--motor palavras).
 """
@@ -49,7 +49,7 @@ def nivel(s):
 # ---------------- modelos baratos ----------------
 def pedir_codex(prompt, modelo, esforco):
     if not shutil.which('codex'):
-        raise RuntimeError('codex nêo encontrado no PATH')
+        raise RuntimeError('codex não encontrado no PATH')
     with tempfile.TemporaryDirectory() as tmp:
         saida = Path(tmp) / 'resposta.txt'
         cmd = ['codex', 'exec', '-m', modelo, '-c', f'model_reasoning_effort="{esforco}"', '-s', 'read-only',
@@ -116,14 +116,14 @@ def tarefas_por_ia(motor, grupos, minutos):
     amostra = chaves[:200]
     linhas = '\n'.join(f'- ({minutos[k]:.0f} min) {grupos[k][:140]}' for k in amostra)
     base = motor.pede(
-        'Abaixo estêo os primeiros pedidos de sessões de trabalho de uma pessoa com assistentes de IA, com o tempo gasto.\n'
+        'Abaixo estão os primeiros pedidos de sessões de trabalho de uma pessoa com assistentes de IA, com o tempo gasto.\n'
         'Agrupe em NO MÁXIMO 9 tarefas de trabalho, com nomes curtos em português do Brasil (2 a 5 palavras, ex.: "Produzir vídeos"),\n'
-        'pensando no que a pessoa entrega (nêo na ferramenta). Marque critica=true quando um erro pode causar prejuízo público, financeiro ou de segurança\n'
+        'pensando no que a pessoa entrega (não na ferramenta). Marque critica=true quando um erro pode causar prejuízo público, financeiro ou de segurança\n'
         '(ex.: publicar, mexer em servidor, dinheiro). Responda SÓ JSON: {"tarefas":[{"nome":"...","critica":false}]}\n\n' + linhas)
     nomes = [t['nome'].strip() for t in base.get('tarefas', []) if t.get('nome')][:9]
     crit = {t['nome'].strip(): bool(t.get('critica')) for t in base.get('tarefas', []) if t.get('nome')}
     if not nomes:
-        raise ValueError('o modelo nêo devolveu tarefas')
+        raise ValueError('o modelo não devolveu tarefas')
     lista = '\n'.join(f'{i}. {n}' for i, n in enumerate(nomes, 1))
     mapa = {}
     for ini in range(0, len(chaves), 250):
@@ -158,15 +158,15 @@ def executivo(motor, ctx):
     tabela = '\n'.join(f"- {t['tarefa']}: {t['horas_semana']} h/sem, {t['nivel']}{' (crítica)' if t['critico'] else ''}, mistura {t['mix']}"
                        for t in ctx['tarefas'])
     return motor.pede(
-        'Você escreve um relatório executivo curto, em português do Brasil, simples, para o dono do trabalho (nêo técnico).\n'
+        'Você escreve um relatório executivo curto, em português do Brasil, simples, para o dono do trabalho (não técnico).\n'
         f"Hoje é {ctx['hoje']}. Medido nos logs dos últimos {ctx['dias']} dias: a IA conduz {ctx['parcela_ia']}% das horas (AL4+AL5). "
         f"Antes: {ctx['parcela_anterior']}. Na Anthropic eram {ANTHROPIC}% (ago/2026).\n"
         'Escala: AL2 IA ajuda; AL3 colabora; AL4 IA conduz e a pessoa revisa; AL5 roda sozinho. Tarefa crítica para em AL4.\n'
-        f'Tarefas:\n{tabela}\n\nMissões dos últimos dias (nêo repita): {ctx["missoes_anteriores"]}\n\n'
+        f'Tarefas:\n{tabela}\n\nMissões dos últimos dias (não repita): {ctx["missoes_anteriores"]}\n\n'
         'Responda SÓ JSON: {"leitura":"2-3 frases com o que os números dizem","acoes":["3 ações concretas, uma frase cada"],'
         '"missao_do_dia":{"titulo":"até 8 palavras, verbo no imperativo","texto":"2-3 frases: o que fazer hoje, em qual tarefa, e como saber que deu certo"}}.\n'
-        'A missêo do dia é UMA coisa que só a pessoa pode fazer hoje: decidir, conferir, ensinar a IA, criar algo novo ou cuidar de pessoas. '
-        'Nada de prometer economia de horas. Nêo invente números.')
+        'A missão do dia é UMA coisa que só a pessoa pode fazer hoje: decidir, conferir, ensinar a IA, criar algo novo ou cuidar de pessoas. '
+        'Nada de prometer economia de horas. Não invente números.')
 
 
 def executivo_sem_ia(ctx):
@@ -183,19 +183,19 @@ def markdown(ctx, ex):
     if ctx['parcela_anterior'] is not None:
         L.append(f"Antes: {ctx['parcela_anterior']}% ({ctx['parcela_ia'] - ctx['parcela_anterior']:+.1f} pontos). ")
     L += [f"Anthropic em ago/2026: {ANTHROPIC}%. Diferença: {ctx['parcela_ia'] - ANTHROPIC:+.1f} pontos.", '', ex['leitura'], '',
-          f"## Missêo de hoje: {ex['missao_do_dia']['titulo']}", '', ex['missao_do_dia']['texto'], '', '## Três ações', '']
+          f"## Missão de hoje: {ex['missao_do_dia']['titulo']}", '', ex['missao_do_dia']['texto'], '', '## Três ações', '']
     L += [f'{i}. {a}' for i, a in enumerate(ex['acoes'][:3], 1)]
     L += ['', '## Suas tarefas', '', 'Tarefa | h/sem* | Nível | Próximo | Mistura', '--- | --- | --- | --- | ---']
     L += [f"{t['tarefa']}{' ⚠️' if t['critico'] else ''} | {t['horas_semana']} | {t['nivel']} | {t['proximo'] or 'teto'} | "
           + ' · '.join(f'{k} {v}%' for k, v in t['mix'].items()) for t in ctx['tarefas']]
-    L += ['', '## Projeçêo (esticar a curva, nêo é profecia)', '', 'Meses | Parte conduzida pela IA', '--- | ---']
+    L += ['', '## Projeção (esticar a curva, não é profecia)', '', 'Meses | Parte conduzida pela IA', '--- | ---']
     L += [f"{p['meses']} | {p['pct']}%" for p in ctx['projecao']]
     f = ctx['fontes']
     L += ['', '## De onde vêm os números', '',
           f"{f['claude_sessoes']} sessões do Claude Code e {f['codex_sessoes']} do Codex; {f['conversas']} conversas com você e "
           f"{f['automaticas']} automáticas; {f['acoes']} ações da IA. Lido só na sua máquina.",
-          '* Horas de trabalho COM a IA, somando sessões em paralelo e tempo da máquina: servem para comparar tarefas, nêo para contar o seu tempo.',
-          'O que você faz sem IA (reuniões, gravações, ligações) nêo aparece nos logs.']
+          '* Horas de trabalho COM a IA, somando sessões em paralelo e tempo da máquina: servem para comparar tarefas, não para contar o seu tempo.',
+          'O que você faz sem IA (reuniões, gravações, ligações) não aparece nos logs.']
     return '\n'.join(L) + '\n'
 
 
@@ -217,7 +217,7 @@ def main():
     motor = Motor(a)
     try:
         mapa, crit = tarefas_por_palavras(grupos) if a.motor == 'palavras' else tarefas_por_ia(motor, grupos, minutos)
-    except Exception as e:  # sem modelo, nêo para: usa palavras-chave e avisa
+    except Exception as e:  # sem modelo, não para: usa palavras-chave e avisa
         print(f'Aviso: {motor.nome} falhou ({e}); usando palavras-chave.')
         a.motor = 'palavras'; mapa, crit = tarefas_por_palavras(grupos)
     agg = collections.defaultdict(lambda: {'min': 0.0, 'niv': collections.Counter()})
@@ -237,8 +237,8 @@ def main():
                         'mix': {k: round(v / tot * 100) for k, v in g['niv'].most_common()},
                         'proximo': f'AL{int(nv[-1]) + 1}' if int(nv[-1]) < teto else None})
     if not tarefas:
-        raise SystemExit('Erro: nenhuma sessêo com tempo suficiente nos logs; aumente --dias ou confira as pastas.')
-    # parcela = minutos realmente feitos em AL4/AL5 sobre o total (nêo o nível mais comum de cada tarefa)
+        raise SystemExit('Erro: nenhuma sessão com tempo suficiente nos logs; aumente --dias ou confira as pastas.')
+    # parcela = minutos realmente feitos em AL4/AL5 sobre o total (não o nível mais comum de cada tarefa)
     tot_min = sum(sum(g['niv'].values()) for g in agg.values()) or 1
     parcela = round(100 * sum(g['niv'][n] for g in agg.values() for n in ('AL4', 'AL5')) / tot_min, 1)
     a.pasta.mkdir(parents=True, exist_ok=True)
@@ -257,7 +257,7 @@ def main():
         ex = executivo_sem_ia(ctx) if a.motor == 'palavras' else executivo(motor, ctx)
         assert ex.get('missao_do_dia', {}).get('titulo') and ex.get('acoes')
     except Exception as e:
-        print(f'Aviso: relatório pelo modelo falhou ({e}); usando o texto padrêo.')
+        print(f'Aviso: relatório pelo modelo falhou ({e}); usando o texto padrão.')
         ex = executivo_sem_ia(ctx)
     md = a.pasta / 'relatorio-executivo.md'
     md.write_text(markdown(ctx, ex), encoding='utf-8')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare sinais mensais preenchidos à mêo. Nenhuma consulta externa."""
+"""Compare sinais mensais preenchidos à mão. Nenhuma consulta externa."""
 import argparse
 from comum import *
 
@@ -24,10 +24,10 @@ def main():
             raise ValueError(f"registro duplicado: {l['mes']} / {l['indicador']}")
         grupo[m] = (l['mes'], v)
     taxas = {}
-    print('Painel de sinais — é extrapolaçêo, nêo profecia.')
+    print('Painel de sinais — é extrapolação, não profecia.')
     print('↑ adiantou; ↓ atrasou; → estável. Leitura indicativa, sem medir meses reais do relógio.')
     print('Todos os indicadores devem usar uma medida em que maior significa avanço.')
-    print('Mês | Indicador | Valor | Comparaçêo com mês anterior | Dobra em meses')
+    print('Mês | Indicador | Valor | Comparação com mês anterior | Dobra em meses')
     for indicador, registros in sorted(grupos.items()):
         for m, (rotulo, valor) in sorted(registros.items()):
             if m - 1 not in registros:
@@ -49,8 +49,8 @@ def main():
     if not taxas:
         print('Sem pares de meses consecutivos; média indisponível.')
     print('A cesta pode mudar entre meses. Compare a mesma cesta antes de concluir algo.')
-    print('Receita e benchmarks sêo pistas diferentes; esta média nêo prova aceleraçêo de pesquisa.')
-    print('Percentuais e benchmarks têm teto: dobrá-los indefinidamente nêo faz sentido.')
+    print('Receita e benchmarks são pistas diferentes; esta média não prova aceleração de pesquisa.')
+    print('Percentuais e benchmarks têm teto: dobrá-los indefinidamente não faz sentido.')
 
 
 if __name__ == '__main__':
