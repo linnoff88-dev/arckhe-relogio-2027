@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Clock 2027](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/)
+[![Clock 2027](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/)
 
 ## What it is
 
@@ -14,7 +14,7 @@ Complete guide (landing page + step-by-step instructions): **https://linnoff88-d
 
 ## Video
 
-[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://linnoff88-dev.github.io/arckhe-relogio-2027/arckhe-/videos/)
+[Watch on YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (in Portuguese) · [9:16 Short](https://youtube.com/shorts/ukmrqSJVL1k) · [Player with subtitles and chapters](https://linnoff88-dev.github.io/arckhe-relogio-2027/videos/)
 
 ## The thesis in 5 lines
 
@@ -68,12 +68,12 @@ The monthly dashboard compares positive values in the same unit, for the same in
 
 ## Works well with
 
-- [negocios-com-ia](https://github.com/linnoff88-dev/negocios-com-ia)
-- [esforco-certo](https://github.com/linnoff88-dev/esforco-certo)
-- [audite-seu-claude](https://github.com/linnoff88-dev/audite-seu-claude)
-- [agente-que-aprende](https://github.com/linnoff88-dev/agente-que-aprende)
-- [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente)
-- [agente-blindado](https://github.com/linnoff88-dev/agente-blindado)
+- [negocios-com-ia](https://github.com/linnoff88-dev/arckhe-negocios-com-ia)
+- [esforco-certo](https://github.com/linnoff88-dev/arckhe-esforco-certo)
+- [audite-seu-claude](https://github.com/linnoff88-dev/arckhe-audite-seu-claude)
+- [agente-que-aprende](https://github.com/linnoff88-dev/arckhe-agente-que-aprende)
+- [caixa-do-agente](https://github.com/linnoff88-dev/arckhe-caixa-do-agente)
+- [agente-blindado](https://github.com/linnoff88-dev/arckhe-agente-blindado)
 
 MIT license, linnoff88-dev.
 

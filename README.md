@@ -68,12 +68,12 @@ O painel mensal compara valores positivos, na mesma unidade, do mesmo indicador 
 
 ## Combina com
 
-- [negocios-com-ia](https://github.com/linnoff88-dev/negocios-com-ia)
-- [esforco-certo](https://github.com/linnoff88-dev/esforco-certo)
-- [audite-seu-claude](https://github.com/linnoff88-dev/audite-seu-claude)
-- [agente-que-aprende](https://github.com/linnoff88-dev/agente-que-aprende)
-- [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente)
-- [agente-blindado](https://github.com/linnoff88-dev/agente-blindado)
+- [negocios-com-ia](https://github.com/linnoff88-dev/arckhe-negocios-com-ia)
+- [esforco-certo](https://github.com/linnoff88-dev/arckhe-esforco-certo)
+- [audite-seu-claude](https://github.com/linnoff88-dev/arckhe-audite-seu-claude)
+- [agente-que-aprende](https://github.com/linnoff88-dev/arckhe-agente-que-aprende)
+- [caixa-do-agente](https://github.com/linnoff88-dev/arckhe-caixa-do-agente)
+- [agente-blindado](https://github.com/linnoff88-dev/arckhe-agente-blindado)
 
 Licença MIT, linnoff88-dev.
 

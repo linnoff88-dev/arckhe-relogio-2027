@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Reloj 2027](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/)
+[![Reloj 2027](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/)](https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/)
 
 ## Qué es
 
@@ -14,7 +14,7 @@ Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe
 
 ## Vídeo
 
-[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://linnoff88-dev.github.io/arckhe-relogio-2027/arckhe-/videos/)
+[Ver en YouTube](https://www.youtube.com/watch?v=PoPJ2SLFjsM) (en portugués) · [Short 9:16](https://youtube.com/shorts/ukmrqSJVL1k) · [Reproductor con subtítulos y capítulos](https://linnoff88-dev.github.io/arckhe-relogio-2027/videos/)
 
 ## La tesis en 5 líneas
 
@@ -68,12 +68,12 @@ El panel mensual compara valores positivos, en la misma unidad, del mismo indica
 
 ## Combina con
 
-- [negocios-com-ia](https://github.com/linnoff88-dev/negocios-com-ia)
-- [esforco-certo](https://github.com/linnoff88-dev/esforco-certo)
-- [audite-seu-claude](https://github.com/linnoff88-dev/audite-seu-claude)
-- [agente-que-aprende](https://github.com/linnoff88-dev/agente-que-aprende)
-- [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente)
-- [agente-blindado](https://github.com/linnoff88-dev/agente-blindado)
+- [negocios-com-ia](https://github.com/linnoff88-dev/arckhe-negocios-com-ia)
+- [esforco-certo](https://github.com/linnoff88-dev/arckhe-esforco-certo)
+- [audite-seu-claude](https://github.com/linnoff88-dev/arckhe-audite-seu-claude)
+- [agente-que-aprende](https://github.com/linnoff88-dev/arckhe-agente-que-aprende)
+- [caixa-do-agente](https://github.com/linnoff88-dev/arckhe-caixa-do-agente)
+- [agente-blindado](https://github.com/linnoff88-dev/arckhe-agente-blindado)
 
 Licencia MIT, linnoff88-dev.
 
