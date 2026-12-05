@@ -1,706 +1,47 @@
-<!DOCTYPE html>
-<!-- TEMPLATE projetos-landing-guia. Replace placeholders and content. DO NOT rewrite the CSS.
-     TRILINGUAL: this file is the PT version (guia/index.html). The guia/en/index.html and
-     guia/es/index.html versions are translated copies: lang="en"/"es", selector with a.on for the language,
-     hrefs ../ and ../es/ (or ../en/), and images assets/ -> ../assets/. -->
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clock 2027 — Get ready: AI will surpass humans</title>
-<meta name="description" content="Free kit that recalculates the AI 2027 update projections and measures how much of your work AI already leads (AL1–AL5 ladder), with a monthly signals dashboard. Python, no internet required.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  body.light .hero .glow{opacity:.5}
-  body.light pre{background:#0e0e14;color:#d6d6e0}
-  body.light pre .c{color:#8a8a98}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  a{color:var(--amb);text-decoration:none}
-  code,pre{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .mut{color:var(--mut)} .amb{color:var(--amb)}
-  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
-  nav .brand .emoji{font-size:1.25rem}
-  nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
-  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .pro:hover{filter:brightness(1.15)}
-  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
-  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
-  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
-  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
-  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
-  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
-  .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  nav .links a.sec{white-space:nowrap}
-  @media(max-width:1300px){nav .links{gap:14px;font-size:.86rem}}
-  @media(max-width:1100px){nav .links a.sec[href="#video"],nav .links a.sec[href="#graficos"]{display:none}}
-  @media(max-width:960px){nav .links a.sec[href="#relatorios"]{display:none}}
-  @media(max-width:760px){nav .links a.sec{display:none}}
-  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-  .hero figure img{width:100%;height:auto;display:block}
-  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
-  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
-  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
-  section{padding:62px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
-  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:.4em}
-  .card p{color:var(--mut);font-size:.92rem;margin:0}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
-  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
-  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
-  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
-  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
-  .step>div,.card{min-width:0}
-  p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .step h3{font-size:1.12rem;margin-bottom:.3em}
-  .step p{color:var(--mut);margin:.2em 0 .7em}
-  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.ex{grid-template-columns:1fr}}
-  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .ex figure img{width:100%;height:auto;display:block}
-  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
-  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .phase:last-child{border:none}
-  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
-  .phase .d strong{display:block;margin-bottom:.2em}
-  .phase .d span{color:var(--mut);font-size:.92rem}
-  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
-  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-  table.n{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
-  table.n th,table.n td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
-  table.n th{color:var(--amb);font-family:Sora}
-  /* gráficos comparativos (âmbar = agora/realidade, azul = antes/cenário, hachura = projeção) */
-  :root{--c-now:#BF8224;--c-old:#4D8FE0}
-  body.light{--c-now:#B9791D;--c-old:#2F6FC4}
-  .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  @media(max-width:820px){.charts{grid-template-columns:1fr}}
-  .chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
-  .chart h3{margin:0 0 4px;font-family:Sora;font-size:1.02rem}
-  .chart .cap{color:var(--mut);font-size:.84rem;margin:0 0 14px}
-  .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--mut);margin-top:10px}
-  .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .sw-now{background:var(--c-now)} .sw-old{background:var(--c-old)}
-  .sw-proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now)}
-  .hb{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-  .hb .g{font-size:.78rem;color:var(--mut);margin-top:6px}
-  .hb .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;font-size:.82rem}
-  .hb .row>span:first-child{color:var(--mut);line-height:1.25}
-  .hb .trk{position:relative;height:22px}
-  .bar{height:100%;border-radius:0 4px 4px 0;min-width:4px;display:flex;align-items:center}
-  .bar.now{background:var(--c-now)} .bar.old{background:var(--c-old)}
-  .bar.proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now)}
-  .bar b{position:absolute;left:calc(var(--w) + 8px);font-weight:600;font-size:.8rem;color:var(--txt);white-space:nowrap}
-  .vb{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--line);padding-top:22px}
-  .vb .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
-  .vb .col .v{font-size:.74rem;font-weight:600;color:var(--txt);margin-bottom:3px}
-  .vb .col .b{width:100%;max-width:38px;border-radius:4px 4px 0 0;min-height:2px}
-  .vb .col .b.now{background:var(--c-now)} .vb .col .b.old{background:var(--c-old)}
-  .vb .col .b.proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now);border-bottom:none}
-  .vb .gap{flex:0 0 14px;align-self:center;color:var(--mut);text-align:center}
-  .vx{display:flex;gap:6px;font-size:.72rem;color:var(--mut);margin-top:6px}
-  .vx span{flex:1;text-align:center} .vx .gap{flex:0 0 14px}
-  /* relatórios originais + gráficos originais + ajuste */
-  .reps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:46px}
-  .rep{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--txt)}
-  .rep:hover{border-color:var(--amb)}
-  .rep .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);font-family:Sora;font-weight:600}
-  .rep strong{font-family:Sora;font-size:1.25rem}
-  .rep span{color:var(--mut);font-size:.93rem}
-  .rep em{font-style:normal;color:var(--amb);font-weight:600;font-size:.88rem;margin-top:auto}
-  .h3o{font-family:Sora;font-size:1.35rem;margin:0 0 .2em}
-  .origs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .orig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .orig img{display:block;width:100%;height:auto;background:#fff}
-  .orig figcaption{padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
-  .orig figcaption b{font-family:Sora;font-size:1.02rem}
-  .orig figcaption span{color:var(--mut)} .orig figcaption i{font-style:normal;color:var(--amb);font-weight:600}
-  .ajuste{margin-top:52px}
-  .aj{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .ajrow{display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center;font-size:.92rem}
-  .ajrow:last-child{border-bottom:none}
-  .ajrow small{display:block;color:var(--mut);font-size:.78rem;font-weight:400}
-  .ajhead{background:var(--bg2);font-family:Sora;font-weight:600;color:var(--amb);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
-  .ajrow .old{color:var(--c-old);font-weight:600} .ajrow .now{color:var(--c-now);font-weight:700}
-  .ajrow .dif{font-family:Sora;font-weight:800;color:var(--amb)}
-  .aj-em{margin-top:18px;background:rgba(226,162,59,.08);border:1px solid rgba(226,162,59,.35);border-radius:14px;padding:18px 20px}
-  .aj-em small{display:block;color:var(--mut);margin-top:10px;font-size:.82rem}
-  @media(max-width:820px){.reps,.origs{grid-template-columns:1fr}
-    .ajhead{display:none}
-    .ajrow{grid-template-columns:1fr 1fr;gap:8px 14px}
-    .ajrow>span:first-child{grid-column:1/-1}
-    .ajrow .dif{grid-column:1/-1}}
-  /* cenário original com projeções por cima + explicações */
-  .cen{margin-bottom:52px}
-  .kbox{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:12px;padding:16px 18px;margin:0 0 22px;font-size:.9rem}
-  .kbox span{color:var(--mut)} .kbox i:not(.sw){font-style:normal;color:var(--txt);font-weight:600}
-  .kbox .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-  .ov{position:relative;background:#fff}
-  .ov .pa{position:absolute;left:0;right:0;pointer-events:none}
-  .ov .vl{position:absolute;top:0;bottom:0;border-left:3px dashed #16a34a}
-  .ov .vl.old{border-left-color:#2563eb}
-  .ov .band{position:absolute;top:0;bottom:0;background:rgba(226,162,59,.32);border-left:2px solid #d97706;border-right:2px solid #d97706}
-  .ov .band.ted{background:repeating-linear-gradient(45deg,rgba(147,51,234,.22) 0 6px,rgba(147,51,234,.08) 6px 12px);border-color:#9333ea}
-  .ov em,.mk em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:800 .75rem Sora,sans-serif;color:#fff;background:#16a34a}
-  .ov em{position:absolute;top:-4px;left:50%;transform:translateX(-50%);box-shadow:0 1px 4px rgba(0,0,0,.35)}
-  .ov .vl em{left:-1.5px}
-  .ov .vl.old em,.mk em.old{background:#2563eb}
-  .ov .band em,.mk em.band{background:#d97706} .ov .band.ted em,.mk em.ted{background:#9333ea}
-  .mk{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--mut)}
-  .mk li{position:relative;padding-left:30px;min-height:22px} .mk li>em{position:absolute;left:0;top:1px}
-  .ov .band em{top:auto;bottom:6px}
-  .exp{color:var(--mut);font-size:.86rem;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
-  .exp b{color:var(--amb)}
-  /* plano de ação + animação da janela */
-  .anim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:34px}
-  .an-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:26px}
-  .clk{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mut)} .clk b{color:var(--amb)}
-  .dial{position:relative;width:42px;height:42px;border-radius:50%;border:3px solid var(--c-old)}
-  .dial.now{border-color:var(--c-now)}
-  .hand{position:absolute;left:50%;bottom:50%;width:3px;height:15px;margin-left:-1.5px;border-radius:2px;background:var(--txt);transform-origin:50% 100%}
-  .anim.run .hand.slow{animation:spin 3s linear infinite} .anim.run .hand.fast{animation:spin 1.765s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .replay{margin-left:auto;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:.45em .9em;cursor:pointer;font:600 .85rem Sora,sans-serif}
-  .replay:hover{border-color:var(--amb)}
-  .an-axis{position:relative;height:34px;margin:0 8% 6px 150px;border-bottom:1px solid var(--line);font-size:.74rem;color:var(--mut)}
-  .an-axis span{position:absolute;bottom:4px;transform:translateX(-50%);text-align:center;line-height:1.15;white-space:nowrap}
-  .an-axis span:first-child{transform:none}
-  .trk2{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;margin:18px 8% 0 0}
-  .trk2 .lbl{font:600 .82rem Sora,sans-serif;color:var(--mut)}
-  .lane{position:relative;height:30px;background:var(--bg2);border-radius:8px;margin-bottom:46px}
-  .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px}
-  .fill.old{background:var(--c-old)} .fill.now{background:var(--c-now)}
-  .zone{position:absolute;top:-4px;bottom:-4px;background:repeating-linear-gradient(45deg,rgba(226,162,59,.35) 0 5px,transparent 5px 10px);border:1px dashed var(--c-now);border-radius:6px}
-  .pin{position:absolute;top:-6px;bottom:-6px;border-left:3px solid var(--c-old);opacity:.25;transition:opacity .4s}
-  .pin.now{border-color:var(--c-now)} .pin.on{opacity:1}
-  .pin em{position:absolute;top:100%;margin-top:4px;font-style:normal;font-size:.72rem;font-weight:600;white-space:nowrap;transform:translateX(-100%);color:var(--txt)}
-  .pin.now em{transform:none;left:4px}
-  .pin small{position:absolute;bottom:100%;margin-bottom:2px;font-size:.72rem;color:var(--mut);white-space:nowrap;transform:translateX(-50%)}
-  .cnt{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:#fff;font-weight:600;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-  .cnt b{font:800 1.05rem Sora,sans-serif}
-  .an-cap{color:var(--mut);font-size:.9rem;margin:0}
-  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .vcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .vcol.old{border-top:4px solid var(--c-old)} .vcol.now{border-top:4px solid var(--c-now)}
-  .vcol .tag{font:600 .74rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-  .vcol h3{font-family:Sora;margin:.4em 0 .7em;font-size:1.1rem}
-  .vcol ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--mut);font-size:.9rem}
-  .vcol li b{color:var(--txt)}
-  .steps2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-  .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:.86rem}
-  .st .when{font:800 .78rem Sora,sans-serif;color:var(--amb);text-transform:uppercase;letter-spacing:.05em}
-  .st b{font-family:Sora;font-size:.98rem} .st>span:last-child{color:var(--mut)}
-  .st code{font-size:.8rem;color:var(--amb2)}
-  @media(max-width:1000px){.steps2{grid-template-columns:1fr 1fr}}
-  @media(max-width:700px){.vs,.steps2{grid-template-columns:1fr}
-    .an-axis{margin-left:0;margin-right:12%} .trk2{grid-template-columns:1fr;gap:24px;margin-right:12%}}
-  /* parte técnica isolada embaixo */
-  .techhead{background:var(--bg2);border-top:3px solid var(--amb);padding:58px 0 8px}
-  .techhead h2{font-family:Sora;margin:.3em 0 0}
-  .techzone{background:var(--bg2)}
-  .caso-cta{display:flex;flex-direction:column;gap:6px;margin-top:26px;background:var(--card);border:1px solid var(--amb);border-radius:16px;padding:20px 22px;color:var(--txt)}
-  .caso-cta:hover{background:var(--bg2)} .caso-cta b{font:800 1.2rem Sora,sans-serif} .caso-cta>span:last-child{color:var(--mut)}
-</style>
-</head>
-<body>
-
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">⏰</span> Clock 2027</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#video">Video</a>
-    <a class="sec" href="#relatorios">Reports</a>
-    <a class="sec" href="#graficos">Charts</a>
-    <a class="sec" href="#acao">Action plan</a>
-    <a class="sec" href="../caso/en/">Real case</a>
-    <a class="sec" href="#tecnico">Kit (technical)</a>
-    <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
-    <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Clock 2027 · free kit · Python · no internet required</span>
-      <h1>Get ready: <span class="amb">AI will surpass humans</span></h1>
-      <p class="lead">The authors of the AI 2027 scenario say reality is 5 months ahead and that an AI researcher better than any human should arrive in 2027. This kit recalculates their projections on your machine and measures how much of your work AI already leads.</p>
-      <div class="cta">
-        <a class="btn" href="#video">Understand it in 5 minutes</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-    </div>
-    <figure><img src="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/" alt="Clock 2027 — Get ready: AI will surpass humans. A clock whose face becomes a chart: the AI curve crosses the human level in 2027"></figure>
-  </div>
-</header>
-
-<section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In brief</span>
-  <p>In April 2025, a group of researchers published AI 2027, a forecast of how AI could surpass humans by 2027. In November 2026, they checked it against reality: we’re about <strong>5 months ahead</strong>, and everyone now expects AI researchers better than any human by <strong>2027</strong>. This guide explains both reports in plain English, shows the charts, and ends with an <strong>action plan</strong>. At the end, in a separate section, there’s a free kit for anyone who wants to rerun the calculations on their computer.</p>
-  <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/" alt="Clock 2027 — Get ready: AI will surpass humans. The 2 reports, charts explained, before × now, the window shrank, action plan and free kit" loading="lazy" style="width:100%;display:block"></figure>
-</div></section>
-
-<section id="video"><div class="wrap">
-  <span class="chip">Video</span>
-  <h2>The update explained on video</h2>
-  <p class="sub">What the AI 2027 authors measured, the new dates and how to measure your own ladder with this kit, in five minutes (in Portuguese).</p>
-  <div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://www.youtube-nocookie.com/embed/PoPJ2SLFjsM" title="Video: The AI 2027 authors: AI is already 5 months ahead" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-  <p class="mut" style="margin-top:12px"><a href="https://www.youtube.com/watch?v=PoPJ2SLFjsM" target="_blank" rel="noopener">▶ Watch on YouTube</a> · <a href="https://linnoff88-dev.github.io/arckhe-relogio-2027/videos/">Player with subtitles and chapters</a></p>
-</div></section>
-
-<section id="relatorios"><div class="wrap">
-  <span class="chip">The original reports</span>
-  <h2>Where the numbers come from: <span class="amb">the two reports</span></h2>
-  <p class="sub">Everything in this kit comes from two public pieces written by the same group of researchers (AI Futures Project, led by Daniel Kokotajlo). Both are in English; below, we explain each chart in plain English.</p>
-  <div class="reps">
-    <a class="rep" href="https://ai-2027.com/" target="_blank" rel="noopener">
-      <span class="tag">1 · The scenario · April 2025</span>
-      <strong>AI 2027</strong>
-      <span>A month-by-month story of how AI could become smarter than us by 2027. It’s not a prophecy: it’s a “what if everything keeps moving at this pace?”</span>
-      <em>ai-2027.com ↗</em>
-    </a>
-    <a class="rep" href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener">
-      <span class="tag">2 · The update · November 10, 2026</span>
-      <strong>Q3.5 Timelines Update</strong>
-      <span>The same authors compared the story with what actually happened. Their conclusion: reality is about 5 months <strong>ahead</strong> of the scenario.</span>
-      <em>blog.ai-futures.org ↗</em>
-    </a>
-  </div>
-
-  <div id="cenario" class="cen">
-  <h3 class="h3o">The original scenario charts (2025), with the new projections overlaid</h3>
-  <p class="sub">These charts are from <a href="https://ai-2027.com/" target="_blank" rel="noopener">ai-2027.com</a>, created in April 2025. We’ve overlaid each one with markers showing what the November 2026 update says now. The markers are numbered; the legend is below the image.</p>
-  <div class="kbox"><b>Before reading: three acronyms</b>
-    <span><i>Superhuman Coder</i>: an AI that writes code better and faster than the company’s best programmer.</span>
-    <span><i>SAR</i> (Superhuman AI Researcher): the next step. The AI doesn’t just write code; it decides what to research, and does that better than the best human team. It comes <strong>after</strong> the Superhuman Coder.</span>
-    <span><i>TED-AI</i>: AI that is better than the top experts at almost every kind of office work.</span>
-  </div>
-
-  <div class="origs">
-    <figure class="orig">
-      <div class="ov"><a href="../assets/ai2027/coder.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/coder.jpg" alt="Original AI 2027 chart: when the Superhuman Coder arrives, with markers for the new projections" loading="lazy"></a>
-        <div class="pa" style="top:5.4%;height:80.55%">
-          <div class="vl hoje" style="left:25.4%"><em>1</em></div>
-          <div class="band" style="left:29.5%;width:3.79%"><em>2</em></div>
-          <div class="vl old" style="left:41.62%"><em>3</em></div>
-        </div>
-      </div>
-      <figcaption><b>A. When the Superhuman Coder arrives (2025 forecast)</b>
-        <span><i>What it shows:</i> each “hill” is a group of forecasters’ guess about the year AI becomes the best programmer. The higher the hill in a given year, the more likely that year is. In 2025, author Eli put the midpoint at <strong>Dec 2028</strong>.</span>
-        <ol class="mk"><li><em class="hoje">1</em> Today: November 2026.</li><li><em class="band">2</em> The six authors’ new forecast (Nov 2026) for the <strong>SAR</strong>: between May and November 2027.</li><li><em class="old">3</em> Eli’s 2025 forecast for the Superhuman Coder: Dec 2028.</li></ol>
-        <span><i>In practice:</i> the SAR comes <strong>after</strong> the Superhuman Coder, yet the new forecast for it (2) comes before the old forecast for the Coder (3). In other words, everything shifted more than a year to the left.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <div class="ov"><a href="../assets/ai2027/takeoff.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/takeoff.jpg" alt="Original AI 2027 chart: the takeoff after the Superhuman Coder, with markers for the new projections" loading="lazy"></a>
-        <div class="pa" style="top:9.7%;height:78.24%">
-          <div class="band" style="left:14.99%;width:8.8%"><em>1</em></div>
-          <div class="vl old" style="left:17.99%"><em>2</em></div>
-          <div class="band ted" style="left:20.98%;width:17.61%"><em>3</em></div>
-        </div>
-      </div>
-      <figcaption><b>B. The “takeoff”: from the Superhuman AI Researcher to superintelligence</b>
-        <span><i>What it shows:</i> the fastest AI 2027 scenario, which assumed the Superhuman Coder would arrive in Mar 2027. From there, three hills: the SAR (red, midpoint in Jul 2027), superintelligent AI researcher (green, Nov 2027), and superintelligence (blue, Apr 2028).</span>
-        <ol class="mk"><li><em class="band">1</em> The authors’ new forecast for the SAR: May to November 2027 (Daniel: May).</li><li><em class="old">2</em> The SAR midpoint in the 2025 scenario: July 2027.</li><li><em class="band ted">3</em> New forecast for TED-AI: September 2027 (Daniel) to September 2028 (Eli).</li></ol>
-        <span><i>In practice:</i> in 2025, this was the “too fast to believe” path. Now the new forecasts land <strong>right on top of it</strong>. Hence the update’s title: “the intelligence explosion will happen in 2027 after all.”</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <div class="ov"><a href="../assets/ai2027/tarefas.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/tarefas.jpg" alt="Original AI 2027 chart: size of tasks the AI can do on its own, with markers" loading="lazy"></a>
-        <div class="pa" style="top:8.17%;height:73.73%">
-          <div class="vl old" style="left:70.2%"><em>1</em></div>
-          <div class="vl hoje" style="left:83.03%"><em>2</em></div>
-        </div>
-      </div>
-      <figcaption><b>C. How long the AI can work on its own</b>
-        <span><i>What it shows:</i> each dot is an AI model. The height represents the size of the programming task it completes on its own (from 8 seconds to 5 years of human work; each step on the axis is much larger than the previous one). The dashed lines were the 2025 forecasts; the red line is the one that matches AI 2027.</span>
-        <ol class="mk"><li><em class="old">1</em> October 2025: METR measured that, from then on, model capabilities began growing <strong>1.9x faster</strong>.</li><li><em class="hoje">2</em> Today: November 2026.</li></ol>
-        <span><i>In practice:</i> the update didn’t redraw this chart, but the new measurement (chart 3, below) shows the curve getting steeper starting in October 2025. That’s what pushes reality toward the faster lines.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/ai2027/preco.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/preco.jpg" alt="Original chart cited by AI 2027: the falling cost of AI" loading="lazy"></a>
-      <figcaption><b>D. AI gets much cheaper, very quickly</b>
-        <span><i>What it shows:</i> the cost of using AI at a given level (per million tokens, the word pieces AI reads and writes), from 2021 to 2025. Each descending line represents a level of intelligence. The axis runs from 100 dollars to 10 cents, dividing by 10 at each step.</span>
-        <span><i>In practice:</i> the same level of intelligence gets <strong>9 to 900 times cheaper per year</strong>. That’s why the race accelerates: what was expensive last year becomes almost free the next year and can run millions of times.</span></figcaption>
-    </figure>
-  </div>
-  </div>  <h3 class="h3o">The report’s charts, explained</h3>
-  <p class="sub">These are the original charts (so they’re in English). Below each one: what it shows and what it means in real life. Click an image to enlarge it.</p>
-  <div class="origs">
-    <figure class="orig">
-      <a href="../assets/orig/trajetoria.jpg" target="_blank" rel="noopener"><img src="../assets/orig/trajetoria.jpg" alt="Original chart: trajectory resembling AI 2027" loading="lazy"></a>
-      <figcaption><b>1. The pace the scenario predicted</b>
-        <span><i>What it shows:</i> three lines that rise slowly and then shoot up. The blue one (“Pace of progress”) is the speed of AI progress. In the AI 2027 scenario, it reached <strong>1.7x</strong> (70% faster than usual) only in <strong>April 2027</strong>.</span>
-        <span><i>In practice:</i> that 1.7x has already been measured, now, in <strong>November 2026</strong>. That’s where “5 months ahead” comes from.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/carro.jpg" target="_blank" rel="noopener"><img src="../assets/orig/carro.jpg" alt="Original illustration: car climbing a hill" loading="lazy"></a>
-      <figcaption><b>2. Why the engine needs to be 5x stronger</b>
-        <span><i>What it shows:</i> a car on a hill. The hill represents the difficulty: each new discovery is harder than the last. For the car to go uphill <strong>1.7x</strong> faster, the engine (AI’s help to programmers) needs to be about <strong>5x</strong> stronger.</span>
-        <span><i>In practice:</i> seeing “only” 1.7x in the result means AI is already doing a lot of heavy lifting behind the scenes.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/metr.jpg" target="_blank" rel="noopener"><img src="../assets/orig/metr.jpg" alt="Original METR chart: models’ capabilities over time" loading="lazy"></a>
-      <figcaption><b>3. The independent measurement (METR)</b>
-        <span><i>What it shows:</i> each point is an Anthropic AI model (Opus, Sonnet…) and its capability score. Through October 2025, the points follow a straight line; after that, the line gets steeper.</span>
-        <span><i>In practice:</i> an outside group (METR) measured that Anthropic began making progress <strong>~2x faster</strong>. This isn’t the authors’ opinion: it’s a measurement.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/claude26.jpg" target="_blank" rel="noopener"><img src="../assets/orig/claude26.jpg" alt="Original chart: Claude leads 26% of model research" loading="lazy"></a>
-      <figcaption><b>4. AI already leads 26% of the research</b>
-        <span><i>What it shows:</i> the colored bands represent levels of AI use in Anthropic’s research, from “no AI” (light) to “fully automated” (dark). The bright orange area is where <strong>AI leads</strong> and the person only reviews.</span>
-        <span><i>In practice:</i> this went from <strong>1% in March</strong> to <strong>26% in August 2026</strong>. In five months, AI came to lead a quarter of the work.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/ganho.jpg" target="_blank" rel="noopener"><img src="../assets/orig/ganho.jpg" alt="Original chart: researchers’ productivity doubles every 3.4 months" loading="lazy"></a>
-      <figcaption><b>5. Each researcher’s productivity doubles every 3.4 months</b>
-        <span><i>What it shows:</i> how many times faster a researcher works with AI. The scale goes up by factors of 10 (1x, 10x, 100x, 1,000x). The blue line is what has been measured so far; the dashed line is the projection.</span>
-        <span><i>In practice:</i> it’s <strong>12x</strong> today. If the pace continues: 30x in Mar/2027, 100x in Sep/2027, <strong>1,000x in 2028</strong>. The red line is METR’s more conservative estimate.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/logistica.jpg" target="_blank" rel="noopener"><img src="../assets/orig/logistica.jpg" alt="Original chart: curve to 95% automated research" loading="lazy"></a>
-      <figcaption><b>6. When research becomes fully automated</b>
-        <span><i>What it shows:</i> “S”-shaped curves (they start slowly, rise quickly, and level off). Each one represents a level of automation. The dashed orange line is research <strong>100% done by AI</strong>, which hasn’t happened yet: it’s a forecast.</span>
-        <span><i>In practice:</i> if the other curves’ pattern repeats, <strong>50%</strong> of research would be fully automated by <strong>June 2027</strong> and <strong>95%</strong> by <strong>November 2027</strong>.</span></figcaption>
-    </figure>
-    <figure class="orig">
-      <a href="../assets/orig/anos.jpg" target="_blank" rel="noopener"><img src="../assets/orig/anos.jpg" alt="Original chart: years of AI progress per year" loading="lazy"></a>
-      <figcaption><b>7. Five years of progress in a single year</b>
-        <span><i>What it shows:</i> how much AI advances each year, compared with a “normal” year (1.0 = the 2024–2025 average). Blue and red represent two authors with slightly different calculations.</span>
-        <span><i>In practice:</i> 2026 yielded 1.4 years of progress. For <strong>2027</strong>, they expect <strong>4.2 to 4.9 years</strong> of progress in 12 months.</span></figcaption>
-    </figure>
-  </div>
-
-  <div id="ajuste" class="ajuste">
-    <h3 class="h3o">The adjustment: what the scenario predicted × what’s happening</h3>
-    <p class="sub">Think of a trip. The GPS (the AI 2027 scenario) said you’d reach each city on a certain date. Now, looking at the actual road, the authors recalculated and saw that we’re arriving <strong>earlier</strong>.</p>
-    <div class="aj">
-      <div class="ajrow ajhead"><span>The milestone</span><span>What was predicted</span><span>What’s happening</span><span>Difference</span></div>
-      <div class="ajrow"><span><b>AI makes progress 1.7x faster</b><small>70% faster than usual</small></span><span class="old">April 2027<small>in the AI 2027 scenario</small></span><span class="now">November 2026<small>already measured</small></span><span class="dif">5 months earlier</span></div>
-      <div class="ajrow"><span><b>AI researcher surpasses the best human</b><small>when AI starts creating its own AI</small></span><span class="old">December 2028<small>Daniel’s forecast in August 2026</small></span><span class="now">May 2027<small>Daniel’s forecast now</small></span><span class="dif">19 months earlier</span></div>
-      <div class="ajrow"><span><b>Research led by AI alone</b><small>the person only reviews</small></span><span class="old">1%<small>March 2026</small></span><span class="now">26%<small>August 2026</small></span><span class="dif">26 times more in 5 months</span></div>
-      <div class="ajrow"><span><b>A researcher’s productivity with AI</b><small>how many times faster</small></span><span class="old">12x<small>September 2026</small></span><span class="now">~100x<small>September 2027 (projection)</small></span><span class="dif">doubles every 3.4 months</span></div>
-      <div class="ajrow"><span><b>AI progress in one year</b><small>1 = a normal year</small></span><span class="old">1.4 years<small>in 2026</small></span><span class="now">4.2 to 4.9 years<small>in 2027 (projection)</small></span><span class="dif">about 3x more</span></div>
-    </div>
-    <div class="aj-em">
-      <b>In a nutshell:</b> the AI 2027 scenario seemed exaggerated when it came out; a year and a half later, the real numbers are <strong>moving faster</strong> than it predicted. That’s why the kit asks: <em>has the clock sped up at your job too?</em>
-      <small>Note: “measured” means it has already happened; “projection” means extending the curve, which may not come true. The authors themselves caution that there is a lot of uncertainty.</small>
-    </div>
-  </div>
-</div></section>
-
-<section id="graficos"><div class="wrap">
-  <span class="chip">The charts</span>
-  <h2>Before × now, <span class="amb">in four charts</span></h2>
-  <p class="sub">Comparisons using the numbers from the 10/11/2026 update. Solid bar = measured or forecast; striped bar = projection (extrapolated trend). Hover to see the value.</p>
-  <div class="kbox"><b>How to read these four charts</b>
-    <span><i class="sw sw-now"></i><strong>Amber</strong> = what holds now or has already been measured.</span>
-    <span><i class="sw sw-old"></i><strong>Blue</strong> = the old forecast or what the AI 2027 scenario said.</span>
-    <span><i class="sw sw-proj"></i><strong>Striped bar</strong> = projection: extending the curve into the future. It may not come true.</span>
-    <span>Hover over (or tap) a bar to see the exact value. All numbers come from the 11/10/2026 update and the METR measurement.</span>
-  </div>
-  <div class="charts">
-   <div class="chart"><h3>The forecast moved up by 19 months</h3><p class="cap">Months from November 2026.</p>
-    <div class="hb" role="img" aria-label="Forecasts then and now, in months from November 2026">
-      <div class="g">Superhuman AI researcher: <strong class="amb">19 months closer</strong></div>
-      <div class="row"><span>August forecast</span><div class="trk" title="August 2026 forecast: December 2028"><div class="bar old" style="--w:63.5%;width:63.5%"><b>Dec/2028</b></div></div></div>
-      <div class="row"><span>Current forecast</span><div class="trk" title="November 2026 forecast: May 2027"><div class="bar now" style="--w:15.2%;width:15.2%"><b>May/2027</b></div></div></div>
-      <div class="g">AI accelerating progress by 1.7x: <strong class="amb">5 months ahead of the scenario</strong></div>
-      <div class="row"><span>In the AI 2027 scenario</span><div class="trk" title="In the AI 2027 scenario: April 2027"><div class="bar old" style="--w:12.7%;width:12.7%"><b>Apr/2027</b></div></div></div>
-      <div class="row"><span>In reality</span><div class="trk" title="In reality: November 2026"><div class="bar now" style="--w:0.4%;width:0.4%"><b>Nov/2026</b></div></div></div>
-    </div>
-    <div class="leg"><span><i class="sw-old"></i>then / scenario</span><span><i class="sw-now"></i>now / measured</span></div>
-    <p class="exp"><b>What it means:</b> in August 2026, the most optimistic forecast (by Daniel) for an AI researcher better than any human was December 2028. Three months later, it moved to May 2027: the date shifted <strong>19 months</strong> closer. And the 1.7x acceleration, which the scenario only reached in April 2027, was measured now, in November 2026: <strong>5 months earlier</strong>.</p>
-   </div>
-   <div class="chart"><h3>Claude already leads 26% of research</h3><p class="cap">Share of Anthropic's model research led by AI (2026) and the fully automated projection (2027).</p>
-    <div class="vb" role="img" aria-label="Share of model research led by Claude">
-      <div class="col" title="Mar/2026: 1%"><span class="v">1%</span><div class="b now" style="height:1%"></div></div>
-      <div class="col" title="May/2026: 12%"><span class="v">12%</span><div class="b now" style="height:12%"></div></div>
-      <div class="col" title="Jun/2026: 14%"><span class="v">14%</span><div class="b now" style="height:14%"></div></div>
-      <div class="col" title="Jul/2026: 22%"><span class="v">22%</span><div class="b now" style="height:22%"></div></div>
-      <div class="col" title="Aug/2026: 26%"><span class="v">26%</span><div class="b now" style="height:26%"></div></div>
-      <div class="gap">…</div>
-      <div class="col" title="Jun/2027: 50% fully automated (projection)"><span class="v">50%</span><div class="b proj" style="height:50%"></div></div>
-      <div class="col" title="Nov/2027: 95% fully automated (projection)"><span class="v">95%</span><div class="b proj" style="height:95%"></div></div>
-    </div>
-    <div class="vx"><span>Mar</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug/26</span><span class="gap"></span><span>Jun/27</span><span>Nov/27</span></div>
-    <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div>
-    <p class="exp"><b>What it means:</b> each bar is the share of Anthropic’s research where Claude leads the work and the person only reviews it. It rose month by month: 1% in March, 12% in May, 14% in June, 22% in July, and <strong>26% in August 2026</strong>. The two striped bars extend the curve: 50% of research fully automated in June 2027 and 95% in November 2027.</p>
-   </div>
-   <div class="chart"><h3>Researchers' output doubles every ~3.4 months</h3><p class="cap">How many times faster researchers work with AI (logarithmic scale: each step is 10x).</p>
-    <div class="hb" role="img" aria-label="Researchers' productivity gain, logarithmic scale">
-      <div class="row"><span>Sep/2026 (measured)</span><div class="trk" title="September 2026: 12x (self-reported)"><div class="bar now" style="--w:28.1%;width:28.1%"><b>12x</b></div></div></div>
-      <div class="row"><span>Mar/2027</span><div class="trk" title="March 2027: ~30x (projection)"><div class="bar proj" style="--w:38.4%;width:38.4%"><b>30x</b></div></div></div>
-      <div class="row"><span>Sep/2027</span><div class="trk" title="September 2027: ~100x (projection)"><div class="bar proj" style="--w:52.0%;width:52.0%"><b>100x</b></div></div></div>
-      <div class="row"><span>Aug/2028</span><div class="trk" title="August 2028: ~1,000x (projection)"><div class="bar proj" style="--w:78.0%;width:78.0%"><b>1,000x</b></div></div></div>
-    </div>
-    <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div>
-    <p class="exp"><b>What it means:</b> “12x” is how much faster an Anthropic researcher says they work with AI (September 2026). This number <strong>doubles every ~3.4 months</strong>. If it continues: 30x in March 2027, 100x in September 2027, and 1,000x in August 2028. The bars use a “powers of 10” scale (1x, 10x, 100x, 1,000x); otherwise the smaller ones would not appear.</p>
-   </div>
-   <div class="chart"><h3>Five years of progress in one</h3><p class="cap">Years of AI progress per calendar year (1 = 2024–2025 average).</p>
-    <div class="vb" role="img" aria-label="Years of AI progress per year">
-      <div class="col" title="2025: 1.0 years of progress"><span class="v">1.0</span><div class="b now" style="height:20%"></div></div>
-      <div class="col" title="2026: 1.4 years of progress"><span class="v">1.4</span><div class="b now" style="height:28%"></div></div>
-      <div class="col" title="2027: 4.2 to 4.9 years of progress (projection)"><span class="v">4.2–4.9</span><div class="b proj" style="height:98%"></div></div>
-    </div>
-    <div class="vx"><span>2025</span><span>2026</span><span>2027</span></div>
-    <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div>
-    <p class="exp"><b>What it means:</b> 1.0 is how much AI advanced in a normal year (2024–2025 average). In 2026 it was 1.4: one year delivered one year and four months of progress. For <strong>2027</strong>, the estimate is <strong>4.2 to 4.9 years</strong> of progress in 12 months, because AI begins accelerating its own research.</p>
-   </div>
-  </div>
-</div></section>
-
-<section id="acao"><div class="wrap">
-  <span class="chip">Final analysis · action plan</span>
-  <h2>The window to prepare <span class="amb">has shrunk</span></h2>
-  <p class="sub">Putting it all together: what to do with this information. First, what the outlook was before the update, then what it looks like now that AI is accelerating. This section is ARCKHɒs analysis based on the reports’ figures.</p>
-
-  <div class="anim" id="janela" aria-label="Animation: the time until superhuman AI researcher dropped from about 25 months to 6 to 12 months">
-    <div class="an-top">
-      <div class="clk"><div class="dial"><i class="hand slow"></i></div><span>Before: normal pace</span></div>
-      <div class="clk"><div class="dial now"><i class="hand fast"></i></div><span>Now: <b>1.7x</b> faster</span></div>
-      <button type="button" class="replay" aria-label="Replay the animation">↻ Replay</button>
-    </div>
-    <div class="an-axis"><span style="left:0">today<br><small>Nov/2026</small></span><span style="left:53.8%">2028</span><span style="left:100%">2029</span></div>
-    <div class="trk2">
-      <div class="lbl">Outlook through Aug/2026</div>
-      <div class="lane"><div class="fill old"></div><div class="pin" style="left:96.2%"><em>Superhuman AI researcher</em><small>Dec/2028</small></div><div class="cnt old" data-to="25">≈ <b>0</b> months to prepare</div></div>
-    </div>
-    <div class="trk2">
-      <div class="lbl">Current outlook (Nov/2026)</div>
-      <div class="lane"><div class="zone" style="left:23.1%;width:23.1%"></div><div class="fill now"></div><div class="pin now" style="left:23.1%"><em>Superhuman AI researcher</em><small>May to Nov/2027</small></div><div class="cnt now" data-to="12">6 to <b>0</b> months to prepare</div></div>
-    </div>
-    <p class="an-cap">Both clocks run together, but the lower one runs 1.7x faster. The result: the date when AI begins doing research better than the best humans has moved <strong>more than a year</strong> closer, and the time to adapt has fallen from about <strong>2 years</strong> to <strong>6 to 12 months</strong>.</p>
-  </div>
-
-  <div class="vs">
-    <div class="vcol old"><span class="tag">Initial outlook (2025 to Aug/2026)</span>
-      <h3>"There's time to learn at a steady pace"</h3>
-      <ul>
-        <li><b>Timeline:</b> superhuman AI researcher around <strong>late 2028</strong>; after 2030 in most forecasts.</li>
-        <li><b>Common reading:</b> AI helps with individual tasks; people continue doing most of the work.</li>
-        <li><b>Plan that made sense:</b> follow the news, try tools gradually throughout 2027, consider changing roles by 2028.</li>
-        <li><b>Risk of waiting:</b> low.</li>
-      </ul>
-    </div>
-    <div class="vcol now"><span class="tag">Current outlook (Nov/2026)</span>
-      <h3>"Learn by doing, starting now"</h3>
-      <ul>
-        <li><b>Timeline:</b> all six authors place the superhuman AI researcher in <strong>2027</strong> (May to November); TED-AI, which does almost all office work better than specialists, between Sep/2027 and Sep/2028.</li>
-        <li><b>What’s already happening:</b> AI <strong>leads</strong> 26% of the research at a leading company; the person reviews and decides.</li>
-        <li><b>Plan that makes sense:</b> hand entire tasks over to AI now and practice what remains yours: deciding, checking, taking responsibility, and working with people.</li>
-        <li><b>Risk of waiting:</b> high. Anyone who starts in 2028 is already behind.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="h3o" style="margin-top:40px">The plan, step by step</h3>
-  <p class="sub">It still works if the forecast is wrong: if AI moves more slowly, you’ve only gained time and skills. It’s a “no-regrets” plan.</p>
-  <div class="steps2">
-    <div class="st"><span class="when">This week</span><b>See where you stand</b><span>List the 10 tasks that take up most of your week and run the kit’s ladder (<a href="#guia">how to use ↓</a>). It tells you what level from 1 to 5 each task is at and how much AI could already lead.</span></div>
-    <div class="st"><span class="when">This month</span><b>Hand over one whole task each week</b><span>Choose the most repetitive task and let AI do it from start to finish; you only review. Record the time before and after. Four weeks, four tasks.</span></div>
-    <div class="st"><span class="when">By March 2027</span><b>Learn to direct, not type</b><span>The skill increasing in value is making good requests, checking the result, and correcting AI. Practice with agents that carry out tasks, not just chat.</span></div>
-    <div class="st"><span class="when">By mid-2027</span><b>Change what you deliver</b><span>Less execution, more judgment: choosing what to do, taking responsibility for the result, looking after clients and the team. Keep a reserve and a backup plan for your role.</span></div>
-    <div class="st"><span class="when">Every month</span><b>Check the signals</b><span>Update the numbers with <a href="#guia">the kit’s signals dashboard</a>. If they slow down, you can ease up a little; if they keep accelerating, you’re already on the right side.</span></div>
-  </div>
-
-  <a class="caso-cta" href="../caso/en/"><span class="chip">Real case</span><b>Nei’s ladder, measured from the logs</b><span>One real month of work with Claude Code and Codex: AI now leads 52.2% of the hours (Anthropic was at 26%), 17.9% already runs on its own, and the projection reaches 95% AI-led by Apr 2027. With tables, charts, and the projection through AL5. →</span></a>
-
-  <div class="aj-em" style="margin-top:26px">
-    <b>And what do the authors call for?</b> For governments and companies, they say that if a superhuman AI researcher arrives in 2027, it is <strong>urgent</strong> to slow the development of the most advanced AIs, preferably with an industry pause followed by an international agreement. That’s not up to you. What is up to you is in the plan above.
-    <small>Forecasts are highly uncertain, and the authors themselves have already been wrong in both directions. Use the dates as a warning, not a certainty.</small>
-  </div>
-</div></section>
-
-<div id="tecnico" class="techhead"><div class="wrap">
-  <span class="chip">Technical section</span>
-  <h2>The kit: <span class="amb">for anyone who wants to rerun the calculations</span></h2>
-  <p class="sub">From here on, this is the technical section: installing, running the scripts, and viewing the numbers they use. You <strong>don’t need</strong> this section to understand what’s above.</p>
-</div></div>
-
-<div class="techzone">
-<section id="oque"><div class="wrap">
-  <span class="chip">What it is</span>
-  <h2>Three tools, one question: <span class="amb">has the clock moved ahead for you?</span></h2>
-  <p class="sub">On 2026-11-10, the AI Futures Project (<a href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener">read the update</a>) reported that AI-driven acceleration is already about 5 months ahead of the AI 2027 scenario. This kit brings that calculation into your daily life.</p>
-  <div class="grid g3">
-    <div class="card"><h3>📈 Report projection</h3><p><code>projecao.py</code> recalculates two simple extrapolations: researcher output that doubles every ~3.4 months and the fully automated research curve (AL5). You can change the doubling time, starting point, and scenario.</p></div>
-    <div class="card"><h3>🪜 My ladder</h3><p><code>minha-escada.py</code> reads your tasks (hours per week, AL1–AL5 level, critical or not), calculates how much AI already leads, compares it with Anthropic's 26%, and writes a <code>relatorio.md</code> with what to move up and what to review.</p></div>
-    <div class="card"><h3>📡 Monthly signals</h3><p><code>sinais.py</code> compares the indicators you record each month (METR, Anthropic automation, revenue, benchmarks) and shows whether the clock moved ahead ↑ or fell behind ↓.</p></div>
-  </div>
-</div></section>
-
-<section id="fluxo"><div class="wrap">
-  <span class="chip">How it works</span>
-  <h2>From the report to <span class="amb">your week</span></h2>
-  <p class="sub">Public figures are entered as constants, with their sources noted in the code. You change the assumptions and your tasks; the kit does the math.</p>
-  <div class="flow">
-    <span>Report figures</span><span class="arr">→</span>
-    <span>Projection with your assumptions</span><span class="arr">→</span>
-    <span>Your tasks on AL1–AL5</span><span class="arr">→</span>
-    <span>Report + monthly plan</span><span class="arr">→</span>
-    <span>Month-by-month signals</span>
-  </div>
-  <table class="n">
-    <tr><th>Level</th><th>Meaning</th></tr>
-    <tr><td>AL1</td><td>You do it yourself</td></tr>
-    <tr><td>AL2</td><td>AI helps</td></tr>
-    <tr><td>AL3</td><td>AI collaborates</td></tr>
-    <tr><td>AL4</td><td>AI leads and you review</td></tr>
-    <tr><td>AL5</td><td>Fully automated</td></tr>
-  </table>
-</div></section>
-
-<section id="pre"><div class="wrap">
-  <span class="chip">Requirements</span>
-  <h2>Just <span class="amb">Python 3</span></h2>
-  <p class="sub">No packages to install, no keys, no connection required. Works on Linux, Mac, and Windows. <strong>On Windows</strong>: install Python from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>, open the kit folder in File Explorer, right-click and choose “Open in Terminal” (PowerShell), and replace <code>python3</code> with <code>py</code> in all commands.</p>
-  <div class="grid g3">
-    <div class="card"><h3>🐍 Python 3</h3><p>Check the version. If you see “not recognized,” install it from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>.</p><pre><span class="c"># should show 3.x</span>
-<span class="k">python3 --version</span></pre></div>
-    <div class="card"><h3>📥 The kit</h3><p>With git, clone the repository. Without git, <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027/archive/refs/heads/main.zip">download the ZIP</a>, unzip it, and open a terminal in the <code>relogio-2027-main</code> folder.</p><pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-relogio-2027</span>
-<span class="k">cd relogio-2027</span></pre></div>
-    <div class="card"><h3>📝 A spreadsheet</h3><p>To edit CSVs: use any text editor, Excel, or LibreOffice. You can save as Excel's regular “CSV”: the kit accepts commas or semicolons, and numbers with a comma (2,5).</p></div>
-  </div>
-</div></section>
-
-<section id="guia"><div class="wrap">
-  <span class="chip">User guide · step by step</span>
-  <h2>In <span class="amb">10 minutes</span></h2>
-  <p class="sub">This is extrapolation, not prophecy: the dates are conditional calculations, not guaranteed deadlines.</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>Check the clock</h3>
-    <p>Run the baseline projection, then a slower scenario to see how much the dates change. “30x” means the researcher with AI produces 30 times what they would without AI (a gain they themselves report); “doubling” is how many months that gain takes to double.</p>
-<pre><span class="k">python3 kit/scripts/projecao.py</span>  <span class="c"># 30x ~Feb/2027 · 100x ~Aug/2027 · 1,000x ~Aug/2028 · 95% AL5 ~Nov/2027</span>
+<!DOCTYPE html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Clock 2027 — Get ready: AI will surpass humans</title> <meta name="description" content="Free kit that recalculates the AI 2027 update projections and measures how much of your work AI already leads (AL1–AL5 ladder), with a monthly signals dashboard. Python, no internet required."> <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/"> <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/en/"> <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/es/"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--amb2:#aa85b1;--sky:#697B93;color-scheme:dark}body.light{--bg:#0a0a14;--bg2:#14141f;--card:#ffffff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#6C67BD;--amb2:#6C67BD;--sky:#697B93;color-scheme:light}body.light .hero .glow{opacity:.5}body.light pre{background:#0e0e14;color:#d6d6e0}body.light pre .c{color:#8a8a98}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}a{color:var(--amb);text-decoration:none}code,pre{font-family:"JetBrains Mono",monospace}.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.mut{color:var(--mut)}.amb{color:var(--amb)}.chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:22px;height:60px}nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}nav .brand .emoji{font-size:1.25rem}nav .sep{color:var(--mut);opacity:.45}nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}nav .ARCKHÉ:hover{filter:brightness(1.15)}nav .brandlinks{display:inline-flex;align-items:center;gap:6px}nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}nav .links a.sec{color:var(--mut)}nav .links a.sec:hover{color:var(--txt)}.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px}.lang a.on{color:var(--amb);background:rgba(108,103,189,.12)}.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}.tgl:hover{border-color:var(--amb)}.btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}.btn.ghost{background:0 0;color:var(--txt);border:1px solid var(--line)}nav .links a.sec{white-space:nowrap}@media(max-width:1300px){nav .links{gap:14px;font-size:.86rem}}@media(max-width:1100px){nav .links a.sec[href="#graficos"],nav .links a.sec[href="#video"]{display:none}}@media(max-width:960px){nav .links a.sec[href="#relatorios"]{display:none}}@media(max-width:760px){nav .links a.sec{display:none}}@media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap}nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between}nav .btn{padding:.45em .7em;font-size:.82rem}.tgl{width:34px;height:34px}}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(108,103,189,.22),transparent 70%);pointer-events:none}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}.hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}.hero figure img{width:100%;height:auto;display:block}.resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}.resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}section{padding:62px 0;border-bottom:1px solid var(--line)}section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}@media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{font-size:1.05rem;margin-bottom:.4em}.card p{color:var(--mut);font-size:.92rem;margin:0}.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}.flow .arr{color:var(--amb);border:none;background:0 0;padding:0 .1em}pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}pre .c{color:#6f6f7c}pre .k{color:var(--amb2)}pre .s{color:#9ece6a}.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}.card,.step>div{min-width:0}li code,p code,td code{overflow-wrap:anywhere}.step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}.step h3{font-size:1.12rem;margin-bottom:.3em}.step p{color:var(--mut);margin:.2em 0 .7em}.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:680px){.ex{grid-template-columns:1fr}}.ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.ex figure img{width:100%;height:auto;display:block}.ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}.phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.phase:last-child{border:none}.phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}.phase .d strong{display:block;margin-bottom:.2em}.phase .d span{color:var(--mut);font-size:.92rem}footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}table.n{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}table.n td,table.n th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.n th{color:var(--amb);font-family:Sora}:root{--c-now:#BF8224;--c-old:#4D8FE0}body.light{--c-now:#B9791D;--c-old:#2F6FC4}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:820px){.charts{grid-template-columns:1fr}}.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}.chart h3{margin:0 0 4px;font-family:Sora;font-size:1.02rem}.chart .cap{color:var(--mut);font-size:.84rem;margin:0 0 14px}.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--mut);margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.sw-now{background:var(--c-now)}.sw-old{background:var(--c-old)}.sw-proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now)}.hb{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.hb .g{font-size:.78rem;color:var(--mut);margin-top:6px}.hb .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;font-size:.82rem}.hb .row>span:first-child{color:var(--mut);line-height:1.25}.hb .trk{position:relative;height:22px}.bar{height:100%;border-radius:0 4px 4px 0;min-width:4px;display:flex;align-items:center}.bar.now{background:var(--c-now)}.bar.old{background:var(--c-old)}.bar.proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now)}.bar b{position:absolute;left:calc(var(--w) + 8px);font-weight:600;font-size:.8rem;color:var(--txt);white-space:nowrap}.vb{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--line);padding-top:22px}.vb .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}.vb .col .v{font-size:.74rem;font-weight:600;color:var(--txt);margin-bottom:3px}.vb .col .b{width:100%;max-width:38px;border-radius:4px 4px 0 0;min-height:2px}.vb .col .b.now{background:var(--c-now)}.vb .col .b.old{background:var(--c-old)}.vb .col .b.proj{background:repeating-linear-gradient(45deg,var(--c-now) 0 3px,transparent 3px 7px);border:1px solid var(--c-now);border-bottom:none}.vb .gap{flex:0 0 14px;align-self:center;color:var(--mut);text-align:center}.vx{display:flex;gap:6px;font-size:.72rem;color:var(--mut);margin-top:6px}.vx span{flex:1;text-align:center}.vx .gap{flex:0 0 14px}.reps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:46px}.rep{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--txt)}.rep:hover{border-color:var(--amb)}.rep .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);font-family:Sora;font-weight:600}.rep strong{font-family:Sora;font-size:1.25rem}.rep span{color:var(--mut);font-size:.93rem}.rep em{font-style:normal;color:var(--amb);font-weight:600;font-size:.88rem;margin-top:auto}.h3o{font-family:Sora;font-size:1.35rem;margin:0 0 .2em}.origs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.orig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.orig img{display:block;width:100%;height:auto;background:#fff}.orig figcaption{padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}.orig figcaption b{font-family:Sora;font-size:1.02rem}.orig figcaption span{color:var(--mut)}.orig figcaption i{font-style:normal;color:var(--amb);font-weight:600}.ajuste{margin-top:52px}.aj{border:1px solid var(--line);border-radius:16px;overflow:hidden}.ajrow{display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center;font-size:.92rem}.ajrow:last-child{border-bottom:none}.ajrow small{display:block;color:var(--mut);font-size:.78rem;font-weight:400}.ajhead{background:var(--bg2);font-family:Sora;font-weight:600;color:var(--amb);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}.ajrow .old{color:var(--c-old);font-weight:600}.ajrow .now{color:var(--c-now);font-weight:700}.ajrow .dif{font-family:Sora;font-weight:800;color:var(--amb)}.aj-em{margin-top:18px;background:rgba(108,103,189,.08);border:1px solid rgba(108,103,189,.35);border-radius:14px;padding:18px 20px}.aj-em small{display:block;color:var(--mut);margin-top:10px;font-size:.82rem}@media(max-width:820px){.origs,.reps{grid-template-columns:1fr}.ajhead{display:none}.ajrow{grid-template-columns:1fr 1fr;gap:8px 14px}.ajrow>span:first-child{grid-column:1/-1}.ajrow .dif{grid-column:1/-1}}.cen{margin-bottom:52px}.kbox{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:12px;padding:16px 18px;margin:0 0 22px;font-size:.9rem}.kbox span{color:var(--mut)}.kbox i:not(.sw){font-style:normal;color:var(--txt);font-weight:600}.kbox .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}.ov{position:relative;background:#fff}.ov .pa{position:absolute;left:0;right:0;pointer-events:none}.ov .vl{position:absolute;top:0;bottom:0;border-left:3px dashed #16a34a}.ov .vl.old{border-left-color:#2563eb}.ov .band{position:absolute;top:0;bottom:0;background:rgba(108,103,189,.32);border-left:2px solid #d97706;border-right:2px solid #d97706}.ov .band.ted{background:repeating-linear-gradient(45deg,rgba(147,51,234,.22) 0 6px,rgba(147,51,234,.08) 6px 12px);border-color:#9333ea}.mk em,.ov em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:800 .75rem Sora,sans-serif;color:#fff;background:#16a34a}.ov em{position:absolute;top:-4px;left:50%;transform:translateX(-50%);box-shadow:0 1px 4px rgba(0,0,0,.35)}.ov .vl em{left:-1.5px}.mk em.old,.ov .vl.old em{background:#2563eb}.mk em.band,.ov .band em{background:#d97706}.mk em.ted,.ov .band.ted em{background:#9333ea}.mk{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--mut)}.mk li{position:relative;padding-left:30px;min-height:22px}.mk li>em{position:absolute;left:0;top:1px}.ov .band em{top:auto;bottom:6px}.exp{color:var(--mut);font-size:.86rem;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}.exp b{color:var(--amb)}.anim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:34px}.an-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:26px}.clk{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mut)}.clk b{color:var(--amb)}.dial{position:relative;width:42px;height:42px;border-radius:50%;border:3px solid var(--c-old)}.dial.now{border-color:var(--c-now)}.hand{position:absolute;left:50%;bottom:50%;width:3px;height:15px;margin-left:-1.5px;border-radius:2px;background:var(--txt);transform-origin:50% 100%}.anim.run .hand.slow{animation:spin 3s linear infinite}.anim.run .hand.fast{animation:spin 1.765s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.replay{margin-left:auto;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:.45em .9em;cursor:pointer;font:600 .85rem Sora,sans-serif}.replay:hover{border-color:var(--amb)}.an-axis{position:relative;height:34px;margin:0 8% 6px 150px;border-bottom:1px solid var(--line);font-size:.74rem;color:var(--mut)}.an-axis span{position:absolute;bottom:4px;transform:translateX(-50%);text-align:center;line-height:1.15;white-space:nowrap}.an-axis span:first-child{transform:none}.trk2{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;margin:18px 8% 0 0}.trk2 .lbl{font:600 .82rem Sora,sans-serif;color:var(--mut)}.lane{position:relative;height:30px;background:var(--bg2);border-radius:8px;margin-bottom:46px}.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px}.fill.old{background:var(--c-old)}.fill.now{background:var(--c-now)}.zone{position:absolute;top:-4px;bottom:-4px;background:repeating-linear-gradient(45deg,rgba(108,103,189,.35) 0 5px,transparent 5px 10px);border:1px dashed var(--c-now);border-radius:6px}.pin{position:absolute;top:-6px;bottom:-6px;border-left:3px solid var(--c-old);opacity:.25;transition:opacity .4s}.pin.now{border-color:var(--c-now)}.pin.on{opacity:1}.pin em{position:absolute;top:100%;margin-top:4px;font-style:normal;font-size:.72rem;font-weight:600;white-space:nowrap;transform:translateX(-100%);color:var(--txt)}.pin.now em{transform:none;left:4px}.pin small{position:absolute;bottom:100%;margin-bottom:2px;font-size:.72rem;color:var(--mut);white-space:nowrap;transform:translateX(-50%)}.cnt{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:#fff;font-weight:600;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}.cnt b{font:800 1.05rem Sora,sans-serif}.an-cap{color:var(--mut);font-size:.9rem;margin:0}.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}.vcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.vcol.old{border-top:4px solid var(--c-old)}.vcol.now{border-top:4px solid var(--c-now)}.vcol .tag{font:600 .74rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.vcol h3{font-family:Sora;margin:.4em 0 .7em;font-size:1.1rem}.vcol ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--mut);font-size:.9rem}.vcol li b{color:var(--txt)}.steps2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:.86rem}.st .when{font:800 .78rem Sora,sans-serif;color:var(--amb);text-transform:uppercase;letter-spacing:.05em}.st b{font-family:Sora;font-size:.98rem}.st>span:last-child{color:var(--mut)}.st code{font-size:.8rem;color:var(--amb2)}@media(max-width:1000px){.steps2{grid-template-columns:1fr 1fr}}@media(max-width:700px){.steps2,.vs{grid-template-columns:1fr}.an-axis{margin-left:0;margin-right:12%}.trk2{grid-template-columns:1fr;gap:24px;margin-right:12%}}.techhead{background:var(--bg2);border-top:3px solid var(--amb);padding:58px 0 8px}.techhead h2{font-family:Sora;margin:.3em 0 0}.techzone{background:var(--bg2)}.caso-cta{display:flex;flex-direction:column;gap:6px;margin-top:26px;background:var(--card);border:1px solid var(--amb);border-radius:16px;padding:20px 22px;color:var(--txt)}.caso-cta:hover{background:var(--bg2)}.caso-cta b{font:800 1.2rem Sora,sans-serif}.caso-cta>span:last-child{color:var(--mut)}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <nav><div class="wrap"> <a class="brand" href="#top"><span class="emoji">⏰</span> Clock 2027</a> <span class="sep">|</span> <span class="brandlinks"> <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>  </span> <div class="links"> <a class="sec" href="#video">Video</a> <a class="sec" href="#relatorios">Reports</a> <a class="sec" href="#graficos">Charts</a> <a class="sec" href="#acao">Action plan</a> <a class="sec" href="../caso/en/">Real case</a> <a class="sec" href="#tecnico">Kit (technical)</a> <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span> <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button> <a class="btn" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">GitHub</a> </div> </div></nav> <header class="hero" id="top"> <div class="glow"></div> <div class="wrap"> <div> <span class="chip">Clock 2027 · free kit · Python · no internet required</span> <h1>Get ready: <span class="amb">AI will surpass humans</span></h1> <p class="lead">The authors of the AI 2027 scenario say reality is 5 months ahead and that an AI researcher better than any human should arrive in 2027. This kit recalculates their projections on your machine and measures how much of your work AI already leads.</p> <div class="cta"> <a class="btn" href="#video">Understand it in 5 minutes</a> <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-relogio-2027" target="_blank" rel="noopener">View on GitHub</a> </div> </div> <figure><img src="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/" alt="Clock 2027 — Get ready: AI will surpass humans. A clock whose face becomes a chart: the AI curve crosses the human level in 2027"></figure> </div> </header> <section id="resumo" class="resumo"><div class="wrap"> <span class="chip">In brief</span> <p>In April 2025, a group of researchers published AI 2027, a forecast of how AI could surpass humans by 2027. In November 2026, they checked it against reality: we’re about <strong>5 months ahead</strong>, and everyone now expects AI researchers better than any human by <strong>2027</strong>. This guide explains both reports in plain English, shows the charts, and ends with an <strong>action plan</strong>. At the end, in a separate section, there’s a free kit for anyone who wants to rerun the calculations on their computer.</p> <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-relogio-2027/guia/" alt="Clock 2027 — Get ready: AI will surpass humans. The 2 reports, charts explained, before × now, the window shrank, action plan and free kit" loading="lazy" style="width:100%;display:block"></figure> </div></section> <section id="video"><div class="wrap"> <span class="chip">Video</span> <h2>The update explained on video</h2> <p class="sub">What the AI 2027 authors measured, the new dates and how to measure your own ladder with this kit, in five minutes (in Portuguese).</p> <div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://www.youtube-nocookie.com/embed/PoPJ2SLFjsM" title="Video: The AI 2027 authors: AI is already 5 months ahead" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div> <p class="mut" style="margin-top:12px"><a href="https://www.youtube.com/watch?v=PoPJ2SLFjsM" target="_blank" rel="noopener">▶ Watch on YouTube</a> · <a href="https://linnoff88-dev.github.io/arckhe-relogio-2027/videos/">Player with subtitles and chapters</a></p> </div></section> <section id="relatorios"><div class="wrap"> <span class="chip">The original reports</span> <h2>Where the numbers come from: <span class="amb">the two reports</span></h2> <p class="sub">Everything in this kit comes from two public pieces written by the same group of researchers (AI Futures Project, led by Daniel Kokotajlo). Both are in English; below, we explain each chart in plain English.</p> <div class="reps"> <a class="rep" href="https://ai-2027.com/" target="_blank" rel="noopener"> <span class="tag">1 · The scenario · April 2025</span> <strong>AI 2027</strong> <span>A month-by-month story of how AI could become smarter than us by 2027. It’s not a prophecy: it’s a “what if everything keeps moving at this pace?”</span> <em>ai-2027.com ↗</em> </a> <a class="rep" href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener"> <span class="tag">2 · The update · November 10, 2026</span> <strong>Q3.5 Timelines Update</strong> <span>The same authors compared the story with what actually happened. Their conclusion: reality is about 5 months <strong>ahead</strong> of the scenario.</span> <em>blog.ai-futures.org ↗</em> </a> </div> <div id="cenario" class="cen"> <h3 class="h3o">The original scenario charts (2025), with the new projections overlaid</h3> <p class="sub">These charts are from <a href="https://ai-2027.com/" target="_blank" rel="noopener">ai-2027.com</a>, created in April 2025. We’ve overlaid each one with markers showing what the November 2026 update says now. The markers are numbered; the legend is below the image.</p> <div class="kbox"><b>Before reading: three acronyms</b> <span><i>Superhuman Coder</i>: an AI that writes code better and faster than the company’s best programmer.</span> <span><i>SAR</i> (Superhuman AI Researcher): the next step. The AI doesn’t just write code; it decides what to research, and does that better than the best human team. It comes <strong>after</strong> the Superhuman Coder.</span> <span><i>TED-AI</i>: AI that is better than the top experts at almost every kind of office work.</span> </div> <div class="origs"> <figure class="orig"> <div class="ov"><a href="../assets/ai2027/coder.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/coder.jpg" alt="Original AI 2027 chart: when the Superhuman Coder arrives, with markers for the new projections" loading="lazy"></a> <div class="pa" style="top:5.4%;height:80.55%"> <div class="vl hoje" style="left:25.4%"><em>1</em></div> <div class="band" style="left:29.5%;width:3.79%"><em>2</em></div> <div class="vl old" style="left:41.62%"><em>3</em></div> </div> </div> <figcaption><b>A. When the Superhuman Coder arrives (2025 forecast)</b> <span><i>What it shows:</i> each “hill” is a group of forecasters’ guess about the year AI becomes the best programmer. The higher the hill in a given year, the more likely that year is. In 2025, author Eli put the midpoint at <strong>Dec 2028</strong>.</span> <ol class="mk"><li><em class="hoje">1</em> Today: November 2026.</li><li><em class="band">2</em> The six authors’ new forecast (Nov 2026) for the <strong>SAR</strong>: between May and November 2027.</li><li><em class="old">3</em> Eli’s 2025 forecast for the Superhuman Coder: Dec 2028.</li></ol> <span><i>In practice:</i> the SAR comes <strong>after</strong> the Superhuman Coder, yet the new forecast for it (2) comes before the old forecast for the Coder (3). In other words, everything shifted more than a year to the left.</span></figcaption> </figure> <figure class="orig"> <div class="ov"><a href="../assets/ai2027/takeoff.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/takeoff.jpg" alt="Original AI 2027 chart: the takeoff after the Superhuman Coder, with markers for the new projections" loading="lazy"></a> <div class="pa" style="top:9.7%;height:78.24%"> <div class="band" style="left:14.99%;width:8.8%"><em>1</em></div> <div class="vl old" style="left:17.99%"><em>2</em></div> <div class="band ted" style="left:20.98%;width:17.61%"><em>3</em></div> </div> </div> <figcaption><b>B. The “takeoff”: from the Superhuman AI Researcher to superintelligence</b> <span><i>What it shows:</i> the fastest AI 2027 scenario, which assumed the Superhuman Coder would arrive in Mar 2027. From there, three hills: the SAR (red, midpoint in Jul 2027), superintelligent AI researcher (green, Nov 2027), and superintelligence (blue, Apr 2028).</span> <ol class="mk"><li><em class="band">1</em> The authors’ new forecast for the SAR: May to November 2027 (Daniel: May).</li><li><em class="old">2</em> The SAR midpoint in the 2025 scenario: July 2027.</li><li><em class="band ted">3</em> New forecast for TED-AI: September 2027 (Daniel) to September 2028 (Eli).</li></ol> <span><i>In practice:</i> in 2025, this was the “too fast to believe” path. Now the new forecasts land <strong>right on top of it</strong>. Hence the update’s title: “the intelligence explosion will happen in 2027 after all.”</span></figcaption> </figure> <figure class="orig"> <div class="ov"><a href="../assets/ai2027/tarefas.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/tarefas.jpg" alt="Original AI 2027 chart: size of tasks the AI can do on its own, with markers" loading="lazy"></a> <div class="pa" style="top:8.17%;height:73.73%"> <div class="vl old" style="left:70.2%"><em>1</em></div> <div class="vl hoje" style="left:83.03%"><em>2</em></div> </div> </div> <figcaption><b>C. How long the AI can work on its own</b> <span><i>What it shows:</i> each dot is an AI model. The height represents the size of the programming task it completes on its own (from 8 seconds to 5 years of human work; each step on the axis is much larger than the previous one). The dashed lines were the 2025 forecasts; the red line is the one that matches AI 2027.</span> <ol class="mk"><li><em class="old">1</em> October 2025: METR measured that, from then on, model capabilities began growing <strong>1.9x faster</strong>.</li><li><em class="hoje">2</em> Today: November 2026.</li></ol> <span><i>In practice:</i> the update didn’t redraw this chart, but the new measurement (chart 3, below) shows the curve getting steeper starting in October 2025. That’s what pushes reality toward the faster lines.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/ai2027/preco.jpg" target="_blank" rel="noopener"><img src="../assets/ai2027/preco.jpg" alt="Original chart cited by AI 2027: the falling cost of AI" loading="lazy"></a> <figcaption><b>D. AI gets much cheaper, very quickly</b> <span><i>What it shows:</i> the cost of using AI at a given level (per million tokens, the word pieces AI reads and writes), from 2021 to 2025. Each descending line represents a level of intelligence. The axis runs from 100 dollars to 10 cents, dividing by 10 at each step.</span> <span><i>In practice:</i> the same level of intelligence gets <strong>9 to 900 times cheaper per year</strong>. That’s why the race accelerates: what was expensive last year becomes almost free the next year and can run millions of times.</span></figcaption> </figure> </div> </div> <h3 class="h3o">The report’s charts, explained</h3> <p class="sub">These are the original charts (so they’re in English). Below each one: what it shows and what it means in real life. Click an image to enlarge it.</p> <div class="origs"> <figure class="orig"> <a href="../assets/orig/trajetoria.jpg" target="_blank" rel="noopener"><img src="../assets/orig/trajetoria.jpg" alt="Original chart: trajectory resembling AI 2027" loading="lazy"></a> <figcaption><b>1. The pace the scenario predicted</b> <span><i>What it shows:</i> three lines that rise slowly and then shoot up. The blue one (“Pace of progress”) is the speed of AI progress. In the AI 2027 scenario, it reached <strong>1.7x</strong> (70% faster than usual) only in <strong>April 2027</strong>.</span> <span><i>In practice:</i> that 1.7x has already been measured, now, in <strong>November 2026</strong>. That’s where “5 months ahead” comes from.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/carro.jpg" target="_blank" rel="noopener"><img src="../assets/orig/carro.jpg" alt="Original illustration: car climbing a hill" loading="lazy"></a> <figcaption><b>2. Why the engine needs to be 5x stronger</b> <span><i>What it shows:</i> a car on a hill. The hill represents the difficulty: each new discovery is harder than the last. For the car to go uphill <strong>1.7x</strong> faster, the engine (AI’s help to programmers) needs to be about <strong>5x</strong> stronger.</span> <span><i>In practice:</i> seeing “only” 1.7x in the result means AI is already doing a lot of heavy lifting behind the scenes.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/metr.jpg" target="_blank" rel="noopener"><img src="../assets/orig/metr.jpg" alt="Original METR chart: models’ capabilities over time" loading="lazy"></a> <figcaption><b>3. The independent measurement (METR)</b> <span><i>What it shows:</i> each point is an Anthropic AI model (Opus, Sonnet…) and its capability score. Through October 2025, the points follow a straight line; after that, the line gets steeper.</span> <span><i>In practice:</i> an outside group (METR) measured that Anthropic began making progress <strong>~2x faster</strong>. This isn’t the authors’ opinion: it’s a measurement.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/claude26.jpg" target="_blank" rel="noopener"><img src="../assets/orig/claude26.jpg" alt="Original chart: Claude leads 26% of model research" loading="lazy"></a> <figcaption><b>4. AI already leads 26% of the research</b> <span><i>What it shows:</i> the colored bands represent levels of AI use in Anthropic’s research, from “no AI” (light) to “fully automated” (dark). The bright orange area is where <strong>AI leads</strong> and the person only reviews.</span> <span><i>In practice:</i> this went from <strong>1% in March</strong> to <strong>26% in August 2026</strong>. In five months, AI came to lead a quarter of the work.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/ganho.jpg" target="_blank" rel="noopener"><img src="../assets/orig/ganho.jpg" alt="Original chart: researchers’ productivity doubles every 3.4 months" loading="lazy"></a> <figcaption><b>5. Each researcher’s productivity doubles every 3.4 months</b> <span><i>What it shows:</i> how many times faster a researcher works with AI. The scale goes up by factors of 10 (1x, 10x, 100x, 1,000x). The blue line is what has been measured so far; the dashed line is the projection.</span> <span><i>In practice:</i> it’s <strong>12x</strong> today. If the pace continues: 30x in Mar/2027, 100x in Sep/2027, <strong>1,000x in 2028</strong>. The red line is METR’s more conservative estimate.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/logistica.jpg" target="_blank" rel="noopener"><img src="../assets/orig/logistica.jpg" alt="Original chart: curve to 95% automated research" loading="lazy"></a> <figcaption><b>6. When research becomes fully automated</b> <span><i>What it shows:</i> “S”-shaped curves (they start slowly, rise quickly, and level off). Each one represents a level of automation. The dashed orange line is research <strong>100% done by AI</strong>, which hasn’t happened yet: it’s a forecast.</span> <span><i>In practice:</i> if the other curves’ pattern repeats, <strong>50%</strong> of research would be fully automated by <strong>June 2027</strong> and <strong>95%</strong> by <strong>November 2027</strong>.</span></figcaption> </figure> <figure class="orig"> <a href="../assets/orig/anos.jpg" target="_blank" rel="noopener"><img src="../assets/orig/anos.jpg" alt="Original chart: years of AI progress per year" loading="lazy"></a> <figcaption><b>7. Five years of progress in a single year</b> <span><i>What it shows:</i> how much AI advances each year, compared with a “normal” year (1.0 = the 2024–2025 average). Blue and red represent two authors with slightly different calculations.</span> <span><i>In practice:</i> 2026 yielded 1.4 years of progress. For <strong>2027</strong>, they expect <strong>4.2 to 4.9 years</strong> of progress in 12 months.</span></figcaption> </figure> </div> <div id="ajuste" class="ajuste"> <h3 class="h3o">The adjustment: what the scenario predicted × what’s happening</h3> <p class="sub">Think of a trip. The GPS (the AI 2027 scenario) said you’d reach each city on a certain date. Now, looking at the actual road, the authors recalculated and saw that we’re arriving <strong>earlier</strong>.</p> <div class="aj"> <div class="ajrow ajhead"><span>The milestone</span><span>What was predicted</span><span>What’s happening</span><span>Difference</span></div> <div class="ajrow"><span><b>AI makes progress 1.7x faster</b><small>70% faster than usual</small></span><span class="old">April 2027<small>in the AI 2027 scenario</small></span><span class="now">November 2026<small>already measured</small></span><span class="dif">5 months earlier</span></div> <div class="ajrow"><span><b>AI researcher surpasses the best human</b><small>when AI starts creating its own AI</small></span><span class="old">December 2028<small>Daniel’s forecast in August 2026</small></span><span class="now">May 2027<small>Daniel’s forecast now</small></span><span class="dif">19 months earlier</span></div> <div class="ajrow"><span><b>Research led by AI alone</b><small>the person only reviews</small></span><span class="old">1%<small>March 2026</small></span><span class="now">26%<small>August 2026</small></span><span class="dif">26 times more in 5 months</span></div> <div class="ajrow"><span><b>A researcher’s productivity with AI</b><small>how many times faster</small></span><span class="old">12x<small>September 2026</small></span><span class="now">~100x<small>September 2027 (projection)</small></span><span class="dif">doubles every 3.4 months</span></div> <div class="ajrow"><span><b>AI progress in one year</b><small>1 = a normal year</small></span><span class="old">1.4 years<small>in 2026</small></span><span class="now">4.2 to 4.9 years<small>in 2027 (projection)</small></span><span class="dif">about 3x more</span></div> </div> <div class="aj-em"> <b>In a nutshell:</b> the AI 2027 scenario seemed exaggerated when it came out; a year and a half later, the real numbers are <strong>moving faster</strong> than it predicted. That’s why the kit asks: <em>has the clock sped up at your job too?</em> <small>Note: “measured” means it has already happened; “projection” means extending the curve, which may not come true. The authors themselves caution that there is a lot of uncertainty.</small> </div> </div> </div></section> <section id="graficos"><div class="wrap"> <span class="chip">The charts</span> <h2>Before × now, <span class="amb">in four charts</span></h2> <p class="sub">Comparisons using the numbers from the 10/11/2026 update. Solid bar = measured or forecast; striped bar = projection (extrapolated trend). Hover to see the value.</p> <div class="kbox"><b>How to read these four charts</b> <span><i class="sw sw-now"></i><strong>Amber</strong> = what holds now or has already been measured.</span> <span><i class="sw sw-old"></i><strong>Blue</strong> = the old forecast or what the AI 2027 scenario said.</span> <span><i class="sw sw-proj"></i><strong>Striped bar</strong> = projection: extending the curve into the future. It may not come true.</span> <span>Hover over (or tap) a bar to see the exact value. All numbers come from the 11/10/2026 update and the METR measurement.</span> </div> <div class="charts"> <div class="chart"><h3>The forecast moved up by 19 months</h3><p class="cap">Months from November 2026.</p> <div class="hb" role="img" aria-label="Forecasts then and now, in months from November 2026"> <div class="g">Superhuman AI researcher: <strong class="amb">19 months closer</strong></div> <div class="row"><span>August forecast</span><div class="trk" title="August 2026 forecast: December 2028"><div class="bar old" style="--w:63.5%;width:63.5%"><b>Dec/2028</b></div></div></div> <div class="row"><span>Current forecast</span><div class="trk" title="November 2026 forecast: May 2027"><div class="bar now" style="--w:15.2%;width:15.2%"><b>May/2027</b></div></div></div> <div class="g">AI accelerating progress by 1.7x: <strong class="amb">5 months ahead of the scenario</strong></div> <div class="row"><span>In the AI 2027 scenario</span><div class="trk" title="In the AI 2027 scenario: April 2027"><div class="bar old" style="--w:12.7%;width:12.7%"><b>Apr/2027</b></div></div></div> <div class="row"><span>In reality</span><div class="trk" title="In reality: November 2026"><div class="bar now" style="--w:0.4%;width:.4%"><b>Nov/2026</b></div></div></div> </div> <div class="leg"><span><i class="sw-old"></i>then / scenario</span><span><i class="sw-now"></i>now / measured</span></div> <p class="exp"><b>What it means:</b> in August 2026, the most optimistic forecast (by Daniel) for an AI researcher better than any human was December 2028. Three months later, it moved to May 2027: the date shifted <strong>19 months</strong> closer. And the 1.7x acceleration, which the scenario only reached in April 2027, was measured now, in November 2026: <strong>5 months earlier</strong>.</p> </div> <div class="chart"><h3>Claude already leads 26% of research</h3><p class="cap">Share of Anthropic's model research led by AI (2026) and the fully automated projection (2027).</p> <div class="vb" role="img" aria-label="Share of model research led by Claude"> <div class="col" title="Mar/2026: 1%"><span class="v">1%</span><div class="b now" style="height:1%"></div></div> <div class="col" title="May/2026: 12%"><span class="v">12%</span><div class="b now" style="height:12%"></div></div> <div class="col" title="Jun/2026: 14%"><span class="v">14%</span><div class="b now" style="height:14%"></div></div> <div class="col" title="Jul/2026: 22%"><span class="v">22%</span><div class="b now" style="height:22%"></div></div> <div class="col" title="Aug/2026: 26%"><span class="v">26%</span><div class="b now" style="height:26%"></div></div> <div class="gap">…</div> <div class="col" title="Jun/2027: 50% fully automated (projection)"><span class="v">50%</span><div class="b proj" style="height:50%"></div></div> <div class="col" title="Nov/2027: 95% fully automated (projection)"><span class="v">95%</span><div class="b proj" style="height:95%"></div></div> </div> <div class="vx"><span>Mar</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug/26</span><span class="gap"></span><span>Jun/27</span><span>Nov/27</span></div> <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div> <p class="exp"><b>What it means:</b> each bar is the share of Anthropic’s research where Claude leads the work and the person only reviews it. It rose month by month: 1% in March, 12% in May, 14% in June, 22% in July, and <strong>26% in August 2026</strong>. The two striped bars extend the curve: 50% of research fully automated in June 2027 and 95% in November 2027.</p> </div> <div class="chart"><h3>Researchers' output doubles every ~3.4 months</h3><p class="cap">How many times faster researchers work with AI (logarithmic scale: each step is 10x).</p> <div class="hb" role="img" aria-label="Researchers' productivity gain, logarithmic scale"> <div class="row"><span>Sep/2026 (measured)</span><div class="trk" title="September 2026: 12x (self-reported)"><div class="bar now" style="--w:28.1%;width:28.1%"><b>12x</b></div></div></div> <div class="row"><span>Mar/2027</span><div class="trk" title="March 2027: ~30x (projection)"><div class="bar proj" style="--w:38.4%;width:38.4%"><b>30x</b></div></div></div> <div class="row"><span>Sep/2027</span><div class="trk" title="September 2027: ~100x (projection)"><div class="bar proj" style="--w:52.0%;width:52%"><b>100x</b></div></div></div> <div class="row"><span>Aug/2028</span><div class="trk" title="August 2028: ~1,000x (projection)"><div class="bar proj" style="--w:78.0%;width:78%"><b>1,000x</b></div></div></div> </div> <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div> <p class="exp"><b>What it means:</b> “12x” is how much faster an Anthropic researcher says they work with AI (September 2026). This number <strong>doubles every ~3.4 months</strong>. If it continues: 30x in March 2027, 100x in September 2027, and 1,000x in August 2028. The bars use a “powers of 10” scale (1x, 10x, 100x, 1,000x); otherwise the smaller ones would not appear.</p> </div> <div class="chart"><h3>Five years of progress in one</h3><p class="cap">Years of AI progress per calendar year (1 = 2024–2025 average).</p> <div class="vb" role="img" aria-label="Years of AI progress per year"> <div class="col" title="2025: 1.0 years of progress"><span class="v">1.0</span><div class="b now" style="height:20%"></div></div> <div class="col" title="2026: 1.4 years of progress"><span class="v">1.4</span><div class="b now" style="height:28%"></div></div> <div class="col" title="2027: 4.2 to 4.9 years of progress (projection)"><span class="v">4.2–4.9</span><div class="b proj" style="height:98%"></div></div> </div> <div class="vx"><span>2025</span><span>2026</span><span>2027</span></div> <div class="leg"><span><i class="sw-now"></i>measured</span><span><i class="sw-proj"></i>projection</span></div> <p class="exp"><b>What it means:</b> 1.0 is how much AI advanced in a normal year (2024–2025 average). In 2026 it was 1.4: one year delivered one year and four months of progress. For <strong>2027</strong>, the estimate is <strong>4.2 to 4.9 years</strong> of progress in 12 months, because AI begins accelerating its own research.</p> </div> </div> </div></section> <section id="acao"><div class="wrap"> <span class="chip">Final analysis · action plan</span> <h2>The window to prepare <span class="amb">has shrunk</span></h2> <p class="sub">Putting it all together: what to do with this information. First, what the outlook was before the update, then what it looks like now that AI is accelerating. This section is ARCKHɒs analysis based on the reports’ figures.</p> <div class="anim" id="janela" aria-label="Animation: the time until superhuman AI researcher dropped from about 25 months to 6 to 12 months"> <div class="an-top"> <div class="clk"><div class="dial"><i class="hand slow"></i></div><span>Before: normal pace</span></div> <div class="clk"><div class="dial now"><i class="hand fast"></i></div><span>Now: <b>1.7x</b> faster</span></div> <button type="button" class="replay" aria-label="Replay the animation">↻ Replay</button> </div> <div class="an-axis"><span style="left:0">today<br><small>Nov/2026</small></span><span style="left:53.8%">2028</span><span style="left:100%">2029</span></div> <div class="trk2"> <div class="lbl">Outlook through Aug/2026</div> <div class="lane"><div class="fill old"></div><div class="pin" style="left:96.2%"><em>Superhuman AI researcher</em><small>Dec/2028</small></div><div class="cnt old" data-to="25">≈ <b>0</b> months to prepare</div></div> </div> <div class="trk2"> <div class="lbl">Current outlook (Nov/2026)</div> <div class="lane"><div class="zone" style="left:23.1%;width:23.1%"></div><div class="fill now"></div><div class="pin now" style="left:23.1%"><em>Superhuman AI researcher</em><small>May to Nov/2027</small></div><div class="cnt now" data-to="12">6 to <b>0</b> months to prepare</div></div> </div> <p class="an-cap">Both clocks run together, but the lower one runs 1.7x faster. The result: the date when AI begins doing research better than the best humans has moved <strong>more than a year</strong> closer, and the time to adapt has fallen from about <strong>2 years</strong> to <strong>6 to 12 months</strong>.</p> </div> <div class="vs"> <div class="vcol old"><span class="tag">Initial outlook (2025 to Aug/2026)</span> <h3>"There's time to learn at a steady pace"</h3> <ul> <li><b>Timeline:</b> superhuman AI researcher around <strong>late 2028</strong>; after 2030 in most forecasts.</li> <li><b>Common reading:</b> AI helps with individual tasks; people continue doing most of the work.</li> <li><b>Plan that made sense:</b> follow the news, try tools gradually throughout 2027, consider changing roles by 2028.</li> <li><b>Risk of waiting:</b> low.</li> </ul> </div> <div class="vcol now"><span class="tag">Current outlook (Nov/2026)</span> <h3>"Learn by doing, starting now"</h3> <ul> <li><b>Timeline:</b> all six authors place the superhuman AI researcher in <strong>2027</strong> (May to November); TED-AI, which does almost all office work better than specialists, between Sep/2027 and Sep/2028.</li> <li><b>What’s already happening:</b> AI <strong>leads</strong> 26% of the research at a leading company; the person reviews and decides.</li> <li><b>Plan that makes sense:</b> hand entire tasks over to AI now and practice what remains yours: deciding, checking, taking responsibility, and working with people.</li> <li><b>Risk of waiting:</b> high. Anyone who starts in 2028 is already behind.</li> </ul> </div> </div> <h3 class="h3o" style="margin-top:40px">The plan, step by step</h3> <p class="sub">It still works if the forecast is wrong: if AI moves more slowly, you’ve only gained time and skills. It’s a “no-regrets” plan.</p> <div class="steps2"> <div class="st"><span class="when">This week</span><b>See where you stand</b><span>List the 10 tasks that take up most of your week and run the kit’s ladder (<a href="#guia">how to use ↓</a>). It tells you what level from 1 to 5 each task is at and how much AI could already lead.</span></div> <div class="st"><span class="when">This month</span><b>Hand over one whole task each week</b><span>Choose the most repetitive task and let AI do it from start to finish; you only review. Record the time before and after. Four weeks, four tasks.</span></div> <div class="st"><span class="when">By March 2027</span><b>Learn to direct, not type</b><span>The skill increasing in value is making good requests, checking the result, and correcting AI. Practice with agents that carry out tasks, not just chat.</span></div> <div class="st"><span class="when">By mid-2027</span><b>Change what you deliver</b><span>Less execution, more judgment: choosing what to do, taking responsibility for the result, looking after clients and the team. Keep a reserve and a backup plan for your role.</span></div> <div class="st"><span class="when">Every month</span><b>Check the signals</b><span>Update the numbers with <a href="#guia">the kit’s signals dashboard</a>. If they slow down, you can ease up a little; if they keep accelerating, you’re already on the right side.</span></div> </div> <a class="caso-cta" href="../caso/en/"><span class="chip">Real case</span><b>Nei’s ladder, measured from the logs</b><span>One real month of work with Claude Code and Codex: AI now leads 52.2% of the hours (Anthropic was at 26%), 17.9% already runs on its own, and the projection reaches 95% AI-led by Apr 2027. With tables, charts, and the projection through AL5. →</span></a> <div class="aj-em" style="margin-top:26px"> <b>And what do the authors call for?</b> For governments and companies, they say that if a superhuman AI researcher arrives in 2027, it is <strong>urgent</strong> to slow the development of the most advanced AIs, preferably with an industry pause followed by an international agreement. That’s not up to you. What is up to you is in the plan above. <small>Forecasts are highly uncertain, and the authors themselves have already been wrong in both directions. Use the dates as a warning, not a certainty.</small> </div> </div></section> <div id="tecnico" class="techhead"><div class="wrap"> <span class="chip">Technical section</span> <h2>The kit: <span class="amb">for anyone who wants to rerun the calculations</span></h2> <p class="sub">From here on, this is the technical section: installing, running the scripts, and viewing the numbers they use. You <strong>don’t need</strong> this section to understand what’s above.</p> </div></div> <div class="techzone"> <section id="oque"><div class="wrap"> <span class="chip">What it is</span> <h2>Three tools, one question: <span class="amb">has the clock moved ahead for you?</span></h2> <p class="sub">On 2026-11-10, the AI Futures Project (<a href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener">read the update</a>) reported that AI-driven acceleration is already about 5 months ahead of the AI 2027 scenario. This kit brings that calculation into your daily life.</p> <div class="grid g3"> <div class="card"><h3>📈 Report projection</h3><p><code>projecao.py</code> recalculates two simple extrapolations: researcher output that doubles every ~3.4 months and the fully automated research curve (AL5). You can change the doubling time, starting point, and scenario.</p></div> <div class="card"><h3>🪜 My ladder</h3><p><code>minha-escada.py</code> reads your tasks (hours per week, AL1–AL5 level, critical or not), calculates how much AI already leads, compares it with Anthropic's 26%, and writes a <code>relatorio.md</code> with what to move up and what to review.</p></div> <div class="card"><h3>📡 Monthly signals</h3><p><code>sinais.py</code> compares the indicators you record each month (METR, Anthropic automation, revenue, benchmarks) and shows whether the clock moved ahead ↑ or fell behind ↓.</p></div> </div> </div></section> <section id="fluxo"><div class="wrap"> <span class="chip">How it works</span> <h2>From the report to <span class="amb">your week</span></h2> <p class="sub">Public figures are entered as constants, with their sources noted in the code. You change the assumptions and your tasks; the kit does the math.</p> <div class="flow"> <span>Report figures</span><span class="arr">→</span> <span>Projection with your assumptions</span><span class="arr">→</span> <span>Your tasks on AL1–AL5</span><span class="arr">→</span> <span>Report + monthly plan</span><span class="arr">→</span> <span>Month-by-month signals</span> </div> <table class="n"> <tr><th>Level</th><th>Meaning</th></tr> <tr><td>AL1</td><td>You do it yourself</td></tr> <tr><td>AL2</td><td>AI helps</td></tr> <tr><td>AL3</td><td>AI collaborates</td></tr> <tr><td>AL4</td><td>AI leads and you review</td></tr> <tr><td>AL5</td><td>Fully automated</td></tr> </table> </div></section> <section id="pre"><div class="wrap"> <span class="chip">Requirements</span> <h2>Just <span class="amb">Python 3</span></h2> <p class="sub">No packages to install, no keys, no connection required. Works on Linux, Mac, and Windows. <strong>On Windows</strong>: install Python from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>, open the kit folder in File Explorer, right-click and choose “Open in Terminal” (PowerShell), and replace <code>python3</code> with <code>py</code> in all commands.</p> <div class="grid g3"> <div class="card"><h3>🐍 Python 3</h3><p>Check the version. If you see “not recognized,” install it from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>.</p><pre><span class="c"># should show 3.x</span>
+<span class="k">python3 --version</span></pre></div> <div class="card"><h3>📥 The kit</h3><p>With git, clone the repository. Without git, <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027/archive/refs/heads/main.zip">download the ZIP</a>, unzip it, and open a terminal in the <code>relogio-2027-main</code> folder.</p><pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-relogio-2027</span>
+<span class="k">cd relogio-2027</span></pre></div> <div class="card"><h3>📝 A spreadsheet</h3><p>To edit CSVs: use any text editor, Excel, or LibreOffice. You can save as Excel's regular “CSV”: the kit accepts commas or semicolons, and numbers with a comma (2,5).</p></div> </div> </div></section> <section id="guia"><div class="wrap"> <span class="chip">User guide · step by step</span> <h2>In <span class="amb">10 minutes</span></h2> <p class="sub">This is extrapolation, not prophecy: the dates are conditional calculations, not guaranteed deadlines.</p> <div class="step"><div class="b">1</div><div> <h3>Check the clock</h3> <p>Run the baseline projection, then a slower scenario to see how much the dates change. “30x” means the researcher with AI produces 30 times what they would without AI (a gain they themselves report); “doubling” is how many months that gain takes to double.</p> <pre><span class="k">python3 kit/scripts/projecao.py</span>  <span class="c"># 30x ~Feb/2027 · 100x ~Aug/2027 · 1,000x ~Aug/2028 · 95% AL5 ~Nov/2027</span>
 <span class="k">python3 kit/scripts/projecao.py --cenario lento</span>
-<span class="k">python3 kit/scripts/projecao.py --dobra-meses 5 --ganho-hoje 8</span>  <span class="c"># your own assumptions</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">2</div><div>
-    <h3>List your tasks</h3>
-    <p>Open <code>kit/exemplos/minhas-tarefas.csv</code> and replace the examples with your tasks: task, hours per week, level (AL1 to AL5), and whether it is critical (<code>s</code>/<code>n</code>). Do not count the same hour twice.</p>
-    <p>The column names and values stay in Portuguese: tarefa = task, horas_semana = hours per week, nivel = level, critico = critical (s = yes, n = no). The column names must NOT be translated. What the scripts print and relatorio.md are in Portuguese.</p>
-<pre><span class="s">tarefa,horas_semana,nivel,critico</span>
+<span class="k">python3 kit/scripts/projecao.py --dobra-meses 5 --ganho-hoje 8</span>  <span class="c"># your own assumptions</span></pre> </div></div> <div class="step"><div class="b">2</div><div> <h3>List your tasks</h3> <p>Open <code>kit/exemplos/minhas-tarefas.csv</code> and replace the examples with your tasks: task, hours per week, level (AL1 to AL5), and whether it is critical (<code>s</code>/<code>n</code>). Do not count the same hour twice.</p> <p>The column names and values stay in Portuguese: tarefa = task, horas_semana = hours per week, nivel = level, critico = critical (s = yes, n = no). The column names must NOT be translated. What the scripts print and relatorio.md are in Portuguese.</p> <pre><span class="s">tarefa,horas_semana,nivel,critico</span>
 <span class="s">Rascunhar textos,8,AL3,n</span>
-<span class="s">Resumir reuniões,4,AL4,n</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">3</div><div>
-    <h3>Measure your ladder</h3>
-    <p>The script shows the share of hours where AI already leads (AL4+AL5), the projection, and the three tasks to move up one level this month. Critical tasks go on the human review list. If you run it without replacing the example, the result is for the example, not for you; to use your own file without changing the example, pass <code>--csv</code>.</p>
-<pre><span class="k">python3 kit/scripts/minha-escada.py</span>  <span class="c"># saves kit/relatorio.md</span>
+<span class="s">Resumir reuniões,4,AL4,n</span></pre> </div></div> <div class="step"><div class="b">3</div><div> <h3>Measure your ladder</h3> <p>The script shows the share of hours where AI already leads (AL4+AL5), the projection, and the three tasks to move up one level this month. Critical tasks go on the human review list. If you run it without replacing the example, the result is for the example, not for you; to use your own file without changing the example, pass <code>--csv</code>.</p> <pre><span class="k">python3 kit/scripts/minha-escada.py</span>  <span class="c"># saves kit/relatorio.md</span>
 <span class="k">cp kit/exemplos/minhas-tarefas.csv minhas.csv</span>  <span class="c"># creates your copy (Windows: copy)</span>
 <span class="k">python3 kit/scripts/minha-escada.py --csv minhas.csv</span>  <span class="c"># uses your copy</span>
-<span class="k">python3 kit/scripts/minha-escada.py --saida kit/relatorio-dez.md</span>  <span class="c"># saves another version</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">4</div><div>
-    <h3>Record the signals each month</h3>
-    <p>In <code>kit/exemplos/sinais.csv</code>, the sample values are fictional: replace them with numbers you collect (month, indicator, value), always using the same unit and exactly the same indicator name each month. The script does not fetch anything from the internet.</p>
-<pre><span class="s">mes,indicador,valor</span>
+<span class="k">python3 kit/scripts/minha-escada.py --saida kit/relatorio-dez.md</span>  <span class="c"># saves another version</span></pre> </div></div> <div class="step"><div class="b">4</div><div> <h3>Record the signals each month</h3> <p>In <code>kit/exemplos/sinais.csv</code>, the sample values are fictional: replace them with numbers you collect (month, indicator, value), always using the same unit and exactly the same indicator name each month. The script does not fetch anything from the internet.</p> <pre><span class="s">mes,indicador,valor</span>
 <span class="s">2026-11,Anthropic parcela AL4 em porcentagem,26</span>
-<span class="k">python3 kit/scripts/sinais.py</span>  <span class="c"># ↑ moved ahead · ↓ fell behind · average doubling time in months</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">5</div><div>
-    <h3>Use the prompts (optional)</h3>
-    <p>In <code>kit/prompts/</code> there are three prompts to paste into any AI: classify your tasks from AL1–AL5, create a 30-day plan to move up one level, and decide what to keep under human review. Do not paste sensitive data.</p>
-<pre><span class="c"># open in Notepad (or any editor) and copy the text:</span>
-<span class="s">kit/prompts/01-classifique.md</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">6</div><div>
-    <h3>Check that everything works</h3>
-    <p>22 tests check the dates against the report (one-month tolerance), the example, and the error messages.</p>
-<pre><span class="k">python3 kit/testes/run.py</span>  <span class="c"># Ran 22 tests … OK</span></pre>
-  </div></div>
-</div></section>
-
-<section id="exemplos"><div class="wrap">
-  <span class="chip">Numbers</span>
-  <h2>The numbers the kit uses</h2>
-  <p class="sub">All are public, from the <a href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener">AI Futures Project update on 2026-11-10</a> and the <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" target="_blank" rel="noopener">METR assessment of Anthropic</a>. METR is an independent group that measures what AIs can do; AL4 means AI leads the task and the person only reviews.</p>
-  <table class="n">
-    <tr><th>Indicator</th><th>Value</th></tr>
-    <tr><td>Anthropic progress acceleration (METR)</td><td>~2x (range 1.3x to 3x)</td></tr>
-    <tr><td>Share of that acceleration caused by AI</td><td>~80% → 1.7x</td></tr>
-    <tr><td>Lead over the AI 2027 scenario</td><td>~5 months</td></tr>
-    <tr><td>Model research led by Claude (AL4)</td><td>1% in Mar/2026 → 26% in Aug/2026</td></tr>
-    <tr><td>Researchers' self-reported gain</td><td>~12x in Sep/2026, doubling every ~3.4 months</td></tr>
-    <tr><td>Fully automated research (AL5, extrapolation)</td><td>50% ~Jun/2027 · 95% ~Nov/2027</td></tr>
-    <tr><td>Superhuman AI researcher</td><td>likely in 2027 (all authors)</td></tr>
-  </table>
-  <p class="sub" style="margin-top:22px">Works with other ARCKHÉ kits: <a href="https://github.com/linnoff88-dev/arckhe-negocios-com-ia" target="_blank" rel="noopener">negocios-com-ia</a> · <a href="https://github.com/linnoff88-dev/arckhe-esforco-certo" target="_blank" rel="noopener">esforco-certo</a> · <a href="https://github.com/linnoff88-dev/arckhe-audite-seu-claude" target="_blank" rel="noopener">audite-seu-claude</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-que-aprende" target="_blank" rel="noopener">agente-que-aprende</a> · <a href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">caixa-do-agente</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-blindado" target="_blank" rel="noopener">agente-blindado</a>.</p>
-</div></section>
-
-<section id="roadmap"><div class="wrap">
-  <span class="chip">Roadmap</span>
-  <h2>Next steps</h2>
-  <p class="sub">The kit is intentionally small. What could come next:</p>
-  <div class="phase"><div class="tag">Now</div><div class="d"><strong>Projection, ladder, and signals</strong><span>Three scripts, three prompts, 22 tests. No network.</span></div></div>
-  <div class="phase"><div class="tag">Next</div><div class="d"><strong>Chart of your ladder</strong><span>A local HTML page that draws your curve alongside Anthropic's curve.</span></div></div>
-  <div class="phase"><div class="tag">Later</div><div class="d"><strong>Team ladder</strong><span>Combine CSVs from multiple people to see the ladder for a team or company.</span></div></div>
-</div></section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">Python 3</div><div class="pill">no dependencies</div><div class="pill">offline with --motor palavras or ollama</div>
-    <p style="margin-top:18px">Clock 2027 — Get ready: AI will surpass humans · extrapolation, not prophecy ·
-      <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027">linnoff88-dev/relogio-2027</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-
-<script>
-  (function(){
+<span class="k">python3 kit/scripts/sinais.py</span>  <span class="c"># ↑ moved ahead · ↓ fell behind · average doubling time in months</span></pre> </div></div> <div class="step"><div class="b">5</div><div> <h3>Use the prompts (optional)</h3> <p>In <code>kit/prompts/</code> there are three prompts to paste into any AI: classify your tasks from AL1–AL5, create a 30-day plan to move up one level, and decide what to keep under human review. Do not paste sensitive data.</p> <pre><span class="c"># open in Notepad (or any editor) and copy the text:</span>
+<span class="s">kit/prompts/01-classifique.md</span></pre> </div></div> <div class="step"><div class="b">6</div><div> <h3>Check that everything works</h3> <p>22 tests check the dates against the report (one-month tolerance), the example, and the error messages.</p> <pre><span class="k">python3 kit/testes/run.py</span>  <span class="c"># Ran 22 tests … OK</span></pre> </div></div> </div></section> <section id="exemplos"><div class="wrap"> <span class="chip">Numbers</span> <h2>The numbers the kit uses</h2> <p class="sub">All are public, from the <a href="https://blog.ai-futures.org/p/q35-timelines-update-looks-like-the" target="_blank" rel="noopener">AI Futures Project update on 2026-11-10</a> and the <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" target="_blank" rel="noopener">METR assessment of Anthropic</a>. METR is an independent group that measures what AIs can do; AL4 means AI leads the task and the person only reviews.</p> <table class="n"> <tr><th>Indicator</th><th>Value</th></tr> <tr><td>Anthropic progress acceleration (METR)</td><td>~2x (range 1.3x to 3x)</td></tr> <tr><td>Share of that acceleration caused by AI</td><td>~80% → 1.7x</td></tr> <tr><td>Lead over the AI 2027 scenario</td><td>~5 months</td></tr> <tr><td>Model research led by Claude (AL4)</td><td>1% in Mar/2026 → 26% in Aug/2026</td></tr> <tr><td>Researchers' self-reported gain</td><td>~12x in Sep/2026, doubling every ~3.4 months</td></tr> <tr><td>Fully automated research (AL5, extrapolation)</td><td>50% ~Jun/2027 · 95% ~Nov/2027</td></tr> <tr><td>Superhuman AI researcher</td><td>likely in 2027 (all authors)</td></tr> </table> <p class="sub" style="margin-top:22px">Works with other ARCKHÉ kits: <a href="https://github.com/linnoff88-dev/arckhe-negocios-com-ia" target="_blank" rel="noopener">negocios-com-ia</a> · <a href="https://github.com/linnoff88-dev/arckhe-esforco-certo" target="_blank" rel="noopener">esforco-certo</a> · <a href="https://github.com/linnoff88-dev/arckhe-audite-seu-claude" target="_blank" rel="noopener">audite-seu-claude</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-que-aprende" target="_blank" rel="noopener">agente-que-aprende</a> · <a href="https://github.com/linnoff88-dev/arckhe-caixa-do-agente" target="_blank" rel="noopener">caixa-do-agente</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-blindado" target="_blank" rel="noopener">agente-blindado</a>.</p> </div></section> <section id="roadmap"><div class="wrap"> <span class="chip">Roadmap</span> <h2>Next steps</h2> <p class="sub">The kit is intentionally small. What could come next:</p> <div class="phase"><div class="tag">Now</div><div class="d"><strong>Projection, ladder, and signals</strong><span>Three scripts, three prompts, 22 tests. No network.</span></div></div> <div class="phase"><div class="tag">Next</div><div class="d"><strong>Chart of your ladder</strong><span>A local HTML page that draws your curve alongside Anthropic's curve.</span></div></div> <div class="phase"><div class="tag">Later</div><div class="d"><strong>Team ladder</strong><span>Combine CSVs from multiple people to see the ladder for a team or company.</span></div></div> </div></section> </div> <footer> <div class="wrap"> <div class="pill">Python 3</div><div class="pill">no dependencies</div><div class="pill">offline with --motor palavras or ollama</div> <p style="margin-top:18px">Clock 2027 — Get ready: AI will surpass humans · extrapolation, not prophecy · <a href="https://github.com/linnoff88-dev/arckhe-relogio-2027">linnoff88-dev/relogio-2027</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p> </div> </footer> <script> (function(){
     var KEY='relogio-2027-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
@@ -709,10 +50,7 @@
       t.textContent=light?'☀️':'🌙';
       localStorage.setItem(KEY, light?'light':'dark');
     });
-  })();
-</script>
-<script>
-(function(){var A=document.getElementById('janela');if(!A)return;
+  })(); </script> <script> (function(){var A=document.getElementById('janela');if(!A)return;
 var fo=A.querySelector('.fill.old'),fn=A.querySelector('.fill.now'),po=A.querySelector('.pin:not(.now)'),pn=A.querySelector('.pin.now'),
 co=A.querySelector('.cnt.old b'),cn=A.querySelector('.cnt.now b'),D=6000,raf,t0;
 var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -724,7 +62,45 @@ function play(){cancelAnimationFrame(raf);t0=0;if(red){draw(1);return;}A.classLi
 draw(red?1:0);
 A.querySelector('.replay').addEventListener('click',play);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect();}},{threshold:.4});io.observe(A);}else play();
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
