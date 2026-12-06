@@ -77,4 +77,4 @@ O painel mensal compara valores positivos, na mesma unidade, do mesmo indicador 
 
 Licença MIT, linnoff88-dev.
 
-Mais em https://linnoff88-dev.github.io/arckhe-relogio-2027
+Mais em https://linnoff88-dev.github.io/arckhe-relogio-2027/
